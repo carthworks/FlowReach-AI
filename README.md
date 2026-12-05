@@ -20,6 +20,7 @@ but nothing is sent to a real phone. A built-in **Simulator** lets you chat as a
 | Opt-in only, STOP honoured | Consent states + log; STOP/START keywords; nothing sent after opt-out |
 | Your number, your data | Per-client WhatsApp account, encrypted access token (AES-256-GCM), audit log |
 | Leads with scores | Lead list with status, step, score and captured answers |
+| Price lists, catalogues, decks | Documents library per client: upload PDFs, choose which ones the workflow sends and the button label |
 | Multi-client agency portal | Agency admin creates clients; each client is a separate tenant |
 
 **Not built yet** (see Roadmap): COD confirmation, cart recovery, appointment reminder

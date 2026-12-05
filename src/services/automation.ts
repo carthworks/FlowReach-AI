@@ -6,7 +6,6 @@ import {
   contacts,
   conversations,
   funnels,
-  funnelVersions,
   leadEvents,
   leads,
   messages,
@@ -19,7 +18,8 @@ import { initialState, runFunnel } from "@/engine/interpreter";
 import type { EngineAction, EngineEvent, FunnelDefinition, LeadState } from "@/engine/types";
 import type { OutboundPayload } from "@/whatsapp/sender";
 import { parseWebhook, type StatusUpdate } from "@/whatsapp/webhook";
-import { asConfig, loadDefinition } from "./funnels";
+import { asConfig, ensureLatestTemplate, loadDefinition } from "./funnels";
+import { documentsForConfig } from "./documents";
 
 const STATUS_RANK: Record<string, number> = { queued: 0, sent: 1, delivered: 2, read: 3 };
 
@@ -135,8 +135,8 @@ export async function processInbound({ phoneNumberId, message }: InboundJob): Pr
     where: and(eq(funnels.tenantId, tenantId), eq(funnels.isActive, true)),
     orderBy: funnels.createdAt,
   });
-  if (!funnel?.liveVersionId) return;
-  const version = await db.query.funnelVersions.findFirst({ where: eq(funnelVersions.id, funnel.liveVersionId) });
+  if (!funnel) return;
+  const version = await ensureLatestTemplate(funnel);
   if (!version) return;
   const def = loadDefinition(version.definition);
   const [lead] = await db
@@ -174,7 +174,8 @@ async function advance(lead: Lead, def: FunnelDefinition, config: Record<string,
     fields: lead.fields ?? {},
     score: lead.score,
   };
-  const result = runFunnel(def, event.type === "start" ? initialState(def) : state, event, { name: contact.name, config });
+  const documents = await documentsForConfig(lead.tenantId, config);
+  const result = runFunnel(def, event.type === "start" ? initialState(def) : state, event, { name: contact.name, config, documents });
   const [saved] = await db
     .update(leads)
     .set({

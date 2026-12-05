@@ -13,9 +13,9 @@ export const leadReplyTemplate: FunnelDefinition = FunnelDefinitionSchema.parse(
     welcome: {
       kind: "ask",
       text:
-        "Hi {{name}}, thanks for your enquiry with {{config.businessName}}!\n\nWould you like our price list now, or a quick call with our team?",
+        "Hi {{name}}, thanks for your enquiry with {{config.businessName}}!\n\nWould you like our details now, or a quick call with our team?",
       buttons: [
-        { id: "price", title: "Send Price List" },
+        { id: "price", title: "{{config.docBtn}}" },
         { id: "call", title: "Book a Call" },
         { id: "human", title: "Talk to our team" },
       ],
@@ -23,13 +23,14 @@ export const leadReplyTemplate: FunnelDefinition = FunnelDefinitionSchema.parse(
       score: 10,
       followUp: {
         afterMinutes: 60,
-        text: "Hi {{name}}, just checking in: would you like the price list or a quick call?",
+        text: "Hi {{name}}, just checking in: would you like our details or a quick call?",
         template: { name: "lead_follow_up", language: "en", category: "utility", params: [] },
       },
     },
     send_price: {
       kind: "send",
-      text: "Here's our latest price list.",
+      text: "Here are the details you asked for.",
+      sendDocuments: true,
       document: { url: "{{config.priceListUrl}}", filename: "Price-List.pdf" },
       score: 10,
       next: "after_price",
@@ -73,7 +74,12 @@ export const leadReplyTemplate: FunnelDefinition = FunnelDefinitionSchema.parse(
 
 export const leadReplyDefaultConfig = {
   businessName: "our team",
-  priceListUrl: "https://example.com/price-list.pdf",
+  /** Label of the first welcome button (max 20 characters). */
+  docBtn: "Send Price List",
+  /** Comma-separated document ids from the Documents library, in send order. */
+  documentIds: "",
+  /** Optional external link, used only when no library document is chosen. */
+  priceListUrl: "",
 };
 
 export const FUNNEL_TEMPLATES = { "lead-reply": leadReplyTemplate } as const;

@@ -206,6 +206,33 @@ export const messages = pgTable(
   (t) => [index("messages_conversation").on(t.tenantId, t.conversationId, t.createdAt)],
 );
 
+export const documentCategoryEnum = pgEnum("document_category", [
+  "price_list",
+  "product_catalogue",
+  "marketing_deck",
+  "brochure",
+  "other",
+]);
+
+/** PDFs a client can send on WhatsApp. Served publicly at /files/<publicToken>/<filename>. */
+export const documents = pgTable(
+  "documents",
+  {
+    id: id(),
+    tenantId: tenantRef(),
+    title: text("title").notNull(),
+    category: documentCategoryEnum("category").notNull().default("other"),
+    filename: text("filename").notNull(),
+    mimeType: text("mime_type").notNull().default("application/pdf"),
+    sizeBytes: integer("size_bytes").notNull(),
+    storageKey: text("storage_key").notNull(),
+    publicToken: text("public_token").notNull().unique(),
+    uploadedBy: text("uploaded_by"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("documents_tenant").on(t.tenantId)],
+);
+
 export const auditLogs = pgTable("audit_logs", {
   id: id(),
   tenantId: text("tenant_id"),
@@ -223,6 +250,7 @@ export const tenantsRelations = relations(tenants, ({ one, many }) => ({
   contacts: many(contacts),
   funnels: many(funnels),
   leads: many(leads),
+  documents: many(documents),
 }));
 export const usersRelations = relations(users, ({ many }) => ({ memberships: many(memberships) }));
 export const membershipsRelations = relations(memberships, ({ one }) => ({
@@ -268,3 +296,7 @@ export type Lead = typeof leads.$inferSelect;
 export type Message = typeof messages.$inferSelect;
 export type Conversation = typeof conversations.$inferSelect;
 export type WaAccount = typeof waAccounts.$inferSelect;
+export type Document = typeof documents.$inferSelect;
+export const documentsRelations = relations(documents, ({ one }) => ({
+  tenant: one(tenants, { fields: [documents.tenantId], references: [tenants.id] }),
+}));

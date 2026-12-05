@@ -16,7 +16,7 @@ RUN npm run build
 
 FROM base AS runtime
 ENV NODE_ENV=production
-RUN groupadd --system app && useradd --system --gid app --home /app app && chown app:app /app
+RUN groupadd --system app && useradd --system --gid app --home /app app && mkdir -p /app/storage && chown app:app /app /app/storage
 COPY --from=build --chown=app:app /app ./
 USER app
 EXPOSE 3000

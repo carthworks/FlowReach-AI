@@ -69,3 +69,6 @@ node_modules/
 .env.production
 backups/
 !.env.production.example
+
+# Uploaded PDFs (local development)
+storage/

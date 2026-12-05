@@ -25,6 +25,11 @@ export function render(text: string, state: LeadState, ctx: RenderContext): stri
   });
 }
 
+/** Button titles may use placeholders; WhatsApp allows at most 20 characters. */
+function renderButtons(buttons: Step["buttons"], state: LeadState, ctx: RenderContext) {
+  return buttons?.map((b) => ({ id: b.id, title: (render(b.title, state, ctx).trim() || b.id).slice(0, 20) }));
+}
+
 function normalise(s: string): string {
   return s.trim().toLowerCase().replace(/\s+/g, " ");
 }
@@ -96,15 +101,15 @@ export function runFunnel(
   }
 
   if (step.buttons?.length) {
+    const shown = renderButtons(step.buttons, state, ctx) ?? [];
     const match =
-      step.buttons.find((b) => b.id === event.buttonId) ??
-      step.buttons.find((b) => event.text && normalise(b.title) === normalise(event.text));
+      shown.find((b) => b.id === event.buttonId) ?? shown.find((b) => event.text && normalise(b.title) === normalise(event.text));
     const target = match ? step.routes?.[match.id] : undefined;
     if (!match || !target) {
       actions.push({
         type: "send_text",
         text: render(def.fallbackText, state, ctx),
-        buttons: step.buttons,
+        buttons: renderButtons(step.buttons, state, ctx),
       });
       actions.push({ type: "log", event: "unmatched_reply", detail: { stepId: state.stepId, text: event.text } });
       return { state, actions };
@@ -148,15 +153,25 @@ function enterStep(
   if (step.score) state.score += step.score;
   actions.push({ type: "log", event: "enter_step", detail: { stepId } });
 
-  if (step.document) {
+  const library = step.sendDocuments ? (ctx.documents ?? []) : [];
+  const fallbackUrl = step.document ? render(step.document.url, state, ctx).trim() : "";
+  if (library.length > 0) {
+    // The step text introduces the documents; each document carries its own title.
+    if (step.text) actions.push({ type: "send_text", text: render(step.text, state, ctx) });
+    for (const d of library) actions.push({ type: "send_document", url: d.url, filename: d.filename, caption: d.caption });
+  } else if (step.document && fallbackUrl) {
     actions.push({
       type: "send_document",
-      url: render(step.document.url, state, ctx),
+      url: fallbackUrl,
       filename: step.document.filename,
       caption: step.text ? render(step.text, state, ctx) : undefined,
     });
+  } else if (step.sendDocuments) {
+    // Nothing uploaded or linked yet: be honest with the customer and tell the team.
+    actions.push({ type: "send_text", text: "Thanks! Our team will share the details with you here shortly." });
+    actions.push({ type: "notify_team", reason: "Customer asked for documents, but none are set up in Settings" });
   } else if (step.text) {
-    actions.push({ type: "send_text", text: render(step.text, state, ctx), buttons: step.buttons });
+    actions.push({ type: "send_text", text: render(step.text, state, ctx), buttons: renderButtons(step.buttons, state, ctx) });
   }
   if (step.notifyTeam) actions.push({ type: "notify_team", reason: `Lead reached "${stepId}"` });
 

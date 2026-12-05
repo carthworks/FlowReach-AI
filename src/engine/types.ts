@@ -26,10 +26,12 @@ export const FollowUpSchema = z.object({
 
 export const StepSchema = z.object({
   kind: z.enum(["send", "ask", "handover", "end"]),
-  /** Supports {{name}}, {{fields.key}} and {{config.key}} placeholders. */
+  /** Supports {{name}}, {{fields.key}} and {{config.key}} placeholders (also in button titles). */
   text: z.string().optional(),
   buttons: z.array(ButtonSchema).max(3).optional(),
   document: z.object({ url: z.string(), filename: z.string() }).optional(),
+  /** Send the client's chosen library documents (RenderContext.documents); falls back to `document`. */
+  sendDocuments: z.boolean().optional(),
   /** For "ask" without buttons: where to store the reply. */
   saveAs: z.string().optional(),
   /** Next step after a send, or after an ask reply. */
@@ -89,6 +91,8 @@ export interface LeadState {
 export interface RenderContext {
   name?: string | null;
   config: Record<string, string>;
+  /** Documents picked in Settings, in send order. */
+  documents?: { url: string; filename: string; caption?: string }[];
 }
 
 export type EngineEvent =

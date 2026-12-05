@@ -5,7 +5,11 @@ import { revalidatePath } from "next/cache";
 import { requireTenant } from "@/lib/auth";
 import { encryptSecret } from "@/lib/crypto";
 import { db } from "@/lib/db";
-import { auditLogs, funnels, waAccounts } from "@/db/schema";
+import { auditLogs, documents, funnels, waAccounts, type Document } from "@/db/schema";
+import { MAX_DOCS_PER_REPLY, createDocument, removeDocument } from "@/services/documents";
+import { ensureLatestTemplate } from "@/services/funnels";
+
+const CATEGORIES: Document["category"][] = ["price_list", "product_catalogue", "marketing_deck", "brochure", "other"];
 
 async function requireOwner(tenantId: string) {
   const ctx = await requireTenant(tenantId);
@@ -18,14 +22,70 @@ export async function saveFunnelConfig(tenantId: string, funnelId: string, form:
   const { user } = await requireOwner(tenantId);
   const funnel = await db.query.funnels.findFirst({ where: and(eq(funnels.id, funnelId), eq(funnels.tenantId, tenantId)) });
   if (!funnel) throw new Error("Workflow not found");
+
   const config = { ...funnel.config };
-  for (const key of ["businessName", "priceListUrl"]) {
-    const v = String(form.get(key) ?? "").trim();
-    if (v) config[key] = v;
+  const businessName = String(form.get("businessName") ?? "").trim();
+  if (businessName) config.businessName = businessName.slice(0, 80);
+
+  const docBtn = String(form.get("docBtn") ?? "").trim();
+  if (docBtn) {
+    if (docBtn.length > 20) throw new Error("The button label can be at most 20 characters (a WhatsApp limit).");
+    config.docBtn = docBtn;
   }
-  if (config.priceListUrl && !/^https:\/\//.test(config.priceListUrl)) throw new Error("Price list link must start with https://");
+
+  // Which library documents to post, kept in the order they are listed on the page.
+  const chosen = form.getAll("documentIds").map(String);
+  if (chosen.length > MAX_DOCS_PER_REPLY) throw new Error(`Choose up to ${MAX_DOCS_PER_REPLY} documents per reply.`);
+  const owned = chosen.length
+    ? await db.query.documents.findMany({ where: eq(documents.tenantId, tenantId) })
+    : [];
+  const ownedIds = new Set(owned.map((d) => d.id));
+  config.documentIds = chosen.filter((id) => ownedIds.has(id)).join(",");
+
+  const link = String(form.get("priceListUrl") ?? "").trim();
+  if (link && !/^https:\/\//.test(link)) throw new Error("The external link must start with https://");
+  config.priceListUrl = link;
+
   await db.update(funnels).set({ config, isActive: form.get("isActive") === "on" }).where(eq(funnels.id, funnel.id));
+
+  // Bring older clients onto the latest version of the built-in workflow (adds a new version; old ones stay).
+  await ensureLatestTemplate(funnel);
+
   await db.insert(auditLogs).values({ tenantId, actorId: user.id, action: "funnel.config", target: funnel.id, detail: config });
+  revalidatePath(`/t/${tenantId}/settings`);
+}
+
+export async function uploadDocument(tenantId: string, _prev: string | null, form: FormData): Promise<string | null> {
+  const { user } = await requireOwner(tenantId);
+  const file = form.get("file");
+  if (!(file instanceof File) || file.size === 0) return "Choose a PDF file to upload.";
+  const title = String(form.get("title") ?? "").trim() || file.name.replace(/\.pdf$/i, "");
+  const categoryInput = String(form.get("category") ?? "other") as Document["category"];
+  const category = CATEGORIES.includes(categoryInput) ? categoryInput : "other";
+  let doc: Document;
+  try {
+    doc = await createDocument({ tenantId, title, category, data: Buffer.from(await file.arrayBuffer()), uploadedBy: user.id });
+  } catch (e) {
+    return e instanceof Error ? e.message : "Upload failed.";
+  }
+  await db.insert(auditLogs).values({ tenantId, actorId: user.id, action: "document.upload", target: doc.id, detail: { title: doc.title, category } });
+  revalidatePath(`/t/${tenantId}/settings`);
+  return null;
+}
+
+export async function deleteDocument(tenantId: string, documentId: string) {
+  const { user } = await requireOwner(tenantId);
+  const doc = await removeDocument(tenantId, documentId);
+  if (!doc) return;
+  // Stop sending it in any workflow.
+  const list = await db.query.funnels.findMany({ where: eq(funnels.tenantId, tenantId) });
+  for (const f of list) {
+    const ids = (f.config.documentIds ?? "").split(",").filter((id) => id && id !== documentId);
+    if (ids.join(",") !== (f.config.documentIds ?? "")) {
+      await db.update(funnels).set({ config: { ...f.config, documentIds: ids.join(",") } }).where(eq(funnels.id, f.id));
+    }
+  }
+  await db.insert(auditLogs).values({ tenantId, actorId: user.id, action: "document.delete", target: documentId, detail: { title: doc.title } });
   revalidatePath(`/t/${tenantId}/settings`);
 }
 

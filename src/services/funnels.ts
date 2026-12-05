@@ -50,3 +50,18 @@ export function asConfig(json: unknown): Record<string, string> {
   if (!json || typeof json !== "object" || Array.isArray(json)) return {};
   return Object.fromEntries(Object.entries(json).map(([k, v]) => [k, String(v ?? "")]));
 }
+
+/**
+ * Built-in workflows improve over time. Before a new lead starts, move the client to the latest
+ * template version (a new immutable version; leads already in progress keep theirs).
+ * Returns the live version to use.
+ */
+export async function ensureLatestTemplate(funnel: { id: string; tenantId: string; key: string; liveVersionId: string | null }) {
+  const live = funnel.liveVersionId
+    ? await db.query.funnelVersions.findFirst({ where: eq(funnelVersions.id, funnel.liveVersionId) })
+    : undefined;
+  const template = FUNNEL_TEMPLATES[funnel.key as keyof typeof FUNNEL_TEMPLATES];
+  if (!template) return live;
+  if (live && JSON.stringify(live.definition) === JSON.stringify(template)) return live;
+  return publishVersion(funnel.tenantId, funnel.id, template);
+}

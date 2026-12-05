@@ -5,7 +5,8 @@
 import { createHmac, randomUUID } from "node:crypto";
 import { and, asc, desc, eq } from "drizzle-orm";
 import { db, pool } from "../src/lib/db";
-import { contacts, conversations, leads, messages, tenants, users, waAccounts } from "../src/db/schema";
+import { contacts, conversations, funnels, leads, messages, tenants, users, waAccounts } from "../src/db/schema";
+import { createDocument } from "../src/services/documents";
 import { buildSimulatedPayload } from "../src/whatsapp/webhook";
 import { signSession } from "../src/lib/session";
 
@@ -42,6 +43,14 @@ async function main() {
   const account = tenant && (await db.query.waAccounts.findFirst({ where: eq(waAccounts.tenantId, tenant.id) }));
   if (!tenant || !account) throw new Error("Seed the database first (npm run db:seed)");
   const pnid = account.phoneNumberId;
+
+  // Make sure the workflow has a library document to send (a tiny valid PDF).
+  const funnel = await db.query.funnels.findFirst({ where: eq(funnels.tenantId, tenant.id) });
+  if (funnel && !funnel.config.documentIds) {
+    const pdf = Buffer.from("%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n");
+    const doc = await createDocument({ tenantId: tenant.id, title: "Smoke Price List", category: "price_list", data: pdf, uploadedBy: "smoke" });
+    await db.update(funnels).set({ config: { ...funnel.config, documentIds: doc.id } }).where(eq(funnels.id, funnel.id));
+  }
   const send = (extra: { text?: string; buttonId?: string; buttonTitle?: string }, id = `wamid.smoke.${randomUUID()}`) =>
     post(buildSimulatedPayload({ phoneNumberId: pnid, from: PHONE, name: "Smoke Tester", id, ...extra }));
 
@@ -83,7 +92,10 @@ async function main() {
   // 5. Price list → document → next question.
   await send({ buttonId: "price", buttonTitle: "Send Price List" });
   const doc = await waitFor(async () => (await outMsgs()).find((m) => m.kind === "document" && m.status === "sent"));
-  check("price list document sent", Boolean(doc));
+  check("library document sent", Boolean(doc));
+  const docUrl = (doc?.payload as { url?: string } | undefined)?.url ?? "";
+  const file = docUrl ? await fetch(docUrl.replace(/^https?:\/\/[^/]+/, BASE)) : undefined;
+  check("document link serves the PDF", file?.status === 200 && file.headers.get("content-type") === "application/pdf", file?.status);
 
   // 6. Book a call → free-text time → saved, team notified, done.
   await waitFor(async () => (await db.query.leads.findFirst({ where: eq(leads.id, lead!.id) }))?.stepId === "after_price");

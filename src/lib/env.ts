@@ -12,4 +12,8 @@ export const env = {
   waVerifyToken: () => process.env.WA_VERIFY_TOKEN ?? "",
   waGraphVersion: () => process.env.WA_GRAPH_VERSION ?? "v21.0",
   allowUnsignedWebhooks: () => process.env.ALLOW_UNSIGNED_WEBHOOKS === "true",
+  /** Public address of this app; WhatsApp downloads documents from here. */
+  appUrl: () => (process.env.APP_URL ?? "http://localhost:3100").replace(/\/$/, ""),
+  /** Where uploaded PDFs are stored on disk. */
+  storageDir: () => process.env.STORAGE_DIR ?? "./storage",
 };

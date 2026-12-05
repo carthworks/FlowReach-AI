@@ -110,8 +110,8 @@ export default async function HelpPage() {
                   <td className="py-2.5">60 min nudge (uses <code>lead_follow_up</code> template after 24h)</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 pr-4 font-semibold text-navy">Send Price List</td>
-                  <td className="py-2.5 pr-4">Sends the configured PDF link and asks if they want to book a call.</td>
+                  <td className="py-2.5 pr-4 font-semibold text-navy">Send documents</td>
+                  <td className="py-2.5 pr-4">Sends the PDFs ticked in Settings (price list, catalogues, decks) and asks if they want to book a call.</td>
                   <td className="py-2.5 pr-4">+10</td>
                   <td className="py-2.5">—</td>
                 </tr>
@@ -148,7 +148,10 @@ export default async function HelpPage() {
                   <strong>Business name used in messages:</strong> Replaces <code>{"{{config.businessName}}"}</code> in welcome and closing texts.
                 </li>
                 <li>
-                  <strong>Price list PDF link:</strong> Must start with <code>https://</code>. Sent as <code>Price-List.pdf</code> when a lead taps <em>Send Price List</em>.
+                  <strong>First button label:</strong> What the first welcome button says, up to 20 characters (for example <em>Get Catalogues</em>).
+                </li>
+                <li>
+                  <strong>Documents to send:</strong> Tick up to 5 PDFs from the <strong>Documents</strong> library (price list, product catalogue, marketing deck, brochure). They are sent in the order listed when a customer taps the button. With none ticked, the customer is told your team will share details and your team is alerted.
                 </li>
                 <li>
                   <strong>Workflow is on:</strong> Uncheck to temporarily pause automated replies for this client without deleting the workflow.
