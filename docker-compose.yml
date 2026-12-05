@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: flowreach
+      POSTGRES_PASSWORD: flowreach
+      POSTGRES_DB: flowreach
+    ports: ["5433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  redis:
+    image: redis:7-alpine
+    ports: ["6381:6379"]
+volumes:
+  pgdata:

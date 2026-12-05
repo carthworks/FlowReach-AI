@@ -1,0 +1,392 @@
+# Product Development Prompt: MIN MURASU WhatsApp AI Sales Funnel & Business Automation Platform
+
+## 1. Project Overview
+
+I want to design and develop a configurable, AI-powered WhatsApp Sales Funnel and Business Automation platform for **MIN MURASU Digital Marketing & AI Automation**.
+
+Website: https://www.minmurasu.digital/
+
+Service reference: https://www.minmurasu.digital/services/ai-business-automation
+
+Inspiration / reference company: https://1confirmed.com/
+
+The objective is to build a reusable, scalable product that enables MIN MURASU to create, customize, deploy, and manage WhatsApp-based sales funnels and customer engagement automation for multiple clients across different industries.
+
+This should not be a fixed chatbot or a single-purpose WhatsApp automation tool. It should be a **multi-client, configurable sales funnel automation platform** where every business can define its own customer journey, sales process, communication strategy, lead qualification criteria, and conversion objectives.
+
+Use 1Confirmed as a reference for the business concept and customer experience. Do not copy its branding, proprietary design, or implementation. Develop an original MIN MURASU product.
+
+## 2. Core Product Vision
+
+Create a platform that allows MIN MURASU to onboard any business and configure a WhatsApp-based customer acquisition, engagement, nurturing, and conversion funnel according to its business model.
+
+Potential client industries include:
+
+- Healthcare providers, hospitals, clinics, and diagnostic centers
+- Real estate and construction businesses
+- Educational institutions, training centers, and coaching institutes
+- E-commerce and retail businesses
+- Manufacturing and B2B service companies
+- Professional services, consultants, and agencies
+- Hospitality, travel, and local businesses
+- SaaS companies and technology startups
+
+The platform must be flexible enough to support different customer journeys without requiring custom software development for every client.
+
+## 3. Main Functional Modules
+
+### A. Client Onboarding & Business Configuration
+
+Develop a guided onboarding module that captures:
+
+- Business name, industry, and description
+- Products and services offered
+- Target audience and customer personas
+- Business objectives and conversion goals
+- Lead sources and acquisition channels
+- Sales process and customer journey
+- Frequently asked questions
+- Pricing, offers, and promotions
+- Sales team and customer support contacts
+- Business hours and follow-up preferences
+- Brand identity, tone, language, and communication style
+
+The system should use this information to recommend an appropriate WhatsApp funnel configuration.
+
+### B. Customizable Sales Funnel Builder
+
+Create a visual funnel builder that allows MIN MURASU and its clients to configure their own customer journey.
+
+Example funnel stages:
+
+1. Lead Acquisition
+2. Welcome & Initial Engagement
+3. Customer Interest Identification
+4. Lead Qualification
+5. Requirement Discovery
+6. Product or Service Recommendation
+7. Offer Presentation
+8. Follow-up & Lead Nurturing
+9. Appointment Booking / Demo / Consultation
+10. Conversion & Payment
+11. Onboarding & Customer Support
+12. Repeat Purchase / Upselling / Referral
+
+Allow clients to customize:
+
+- Funnel stages
+- Entry conditions and exit conditions
+- Message templates
+- Customer questions
+- Qualification rules
+- Branching logic
+- Follow-up intervals
+- Conversion actions
+- Human handover conditions
+- Funnel success metrics
+
+Different businesses must be able to create completely different funnels using the same platform.
+
+### C. WhatsApp Business Automation Engine
+
+Integrate the official WhatsApp Business Platform / Cloud API or a suitable approved BSP.
+
+Features should include:
+
+- Automated welcome messages
+- Interactive customer conversations
+- WhatsApp template messaging
+- Buttons, lists, and supported interactive message formats
+- Lead qualification workflows
+- Automated reminders and follow-ups
+- Appointment scheduling
+- Customer inquiry handling
+- Campaign management
+- Sales team notifications
+- Human agent takeover
+- Opt-in and opt-out management
+- Conversation history and contact management
+
+Ensure compliance with WhatsApp policies, approved messaging templates, user consent requirements, and messaging windows.
+
+### D. AI-Powered Lead Qualification & Sales Assistant
+
+Build an AI assistant that can:
+
+- Understand customer intent and business inquiries
+- Ask relevant questions to identify customer needs
+- Qualify leads based on configurable business criteria
+- Identify high-intent prospects
+- Recommend relevant products or services
+- Answer questions using client-specific knowledge
+- Handle objections using approved sales information
+- Suggest suitable next steps
+- Summarize conversations for sales representatives
+- Detect when a human sales agent is required
+
+The AI should operate within the client's configured business knowledge, policies, and sales objectives.
+
+It must not invent product features, prices, offers, or commitments.
+
+### E. Lead Management & CRM
+
+Develop an integrated lightweight CRM that includes:
+
+- Lead profiles
+- Contact information
+- Lead source attribution
+- Conversation history
+- Funnel stage
+- Lead qualification score
+- Customer interests
+- Follow-up tasks
+- Assigned sales representative
+- Lead status
+- Conversion status
+- Customer lifecycle tracking
+
+Provide a visual pipeline dashboard with lead movement across funnel stages.
+
+Support integrations with external CRMs such as HubSpot, Zoho CRM, and Salesforce where appropriate.
+
+### F. Campaign & Follow-Up Automation
+
+Allow businesses to configure:
+
+- Lead nurturing campaigns
+- Abandoned inquiry follow-ups
+- Appointment reminders
+- Demo reminders
+- Quote follow-ups
+- Promotional campaigns
+- Re-engagement campaigns
+- Customer onboarding sequences
+- Renewal reminders
+- Repeat purchase campaigns
+
+The platform should support scheduled and event-triggered workflows with frequency controls, consent checks, and campaign performance tracking.
+
+### G. Analytics & Conversion Dashboard
+
+Provide business-level and funnel-level analytics.
+
+Track:
+
+- Total leads generated
+- Lead source performance
+- WhatsApp conversations initiated
+- Message delivery and response metrics
+- Lead qualification rate
+- Funnel stage conversion rates
+- Appointment bookings
+- Sales conversions
+- Campaign effectiveness
+- Customer acquisition cost where data is available
+- Revenue attributed to campaigns
+- Follow-up effectiveness
+- Lost lead analysis
+
+Allow MIN MURASU to generate client performance reports and identify optimization opportunities.
+
+## 4. Multi-Tenant SaaS Architecture
+
+The platform should support MIN MURASU as the platform administrator and multiple businesses as independent tenants.
+
+Each client must have:
+
+- Separate business configuration
+- Separate WhatsApp Business account / number configuration
+- Independent funnel workflows
+- Client-specific AI knowledge base
+- Custom branding and communication style
+- Independent contacts and CRM records
+- Separate campaigns and automation rules
+- Role-based access control
+- Independent analytics and reporting
+- Configurable subscription and usage limits
+
+Data isolation between clients must be enforced at the application and database levels.
+
+## 5. AI-Assisted Funnel Creation
+
+One of the most important capabilities should be an AI-powered funnel setup wizard.
+
+A client should be able to describe their business in natural language.
+
+Example:
+
+"I run a dental clinic. I want to attract patients through Instagram and Google Ads, qualify inquiries through WhatsApp, explain our dental services, book consultations, and send reminders before appointments."
+
+The AI should:
+
+1. Understand the business and its objectives.
+2. Identify the target customer journey.
+3. Recommend suitable funnel stages.
+4. Generate the conversation flow.
+5. Suggest lead qualification questions.
+6. Create WhatsApp message templates.
+7. Recommend follow-up automation.
+8. Configure lead scoring rules.
+9. Suggest CRM stages.
+10. Generate funnel analytics goals.
+11. Allow the administrator to review, edit, and approve the funnel.
+12. Deploy the approved configuration.
+
+The AI should generate a configurable funnel blueprint, not directly deploy unapproved automation.
+
+## 6. Funnel Templates & Industry Packs
+
+Create reusable industry-specific templates.
+
+Examples:
+
+- Healthcare Lead-to-Appointment Funnel
+- Real Estate Inquiry-to-Site-Visit Funnel
+- Education Inquiry-to-Admission Funnel
+- E-commerce Inquiry-to-Purchase Funnel
+- B2B Lead-to-Meeting Funnel
+- SaaS Demo-to-Subscription Funnel
+- Local Business Inquiry-to-Booking Funnel
+- Digital Marketing Agency Lead-to-Client Funnel
+
+Every template must be customizable.
+
+The client should be able to start with a template, modify the stages, messages, qualification rules, and conversion actions, and save it as a reusable business-specific funnel.
+
+## 7. MIN MURASU Agency Management Portal
+
+MIN MURASU should have a central dashboard to:
+
+- Create and onboard clients
+- Configure WhatsApp integrations
+- Design and deploy funnels
+- Manage client-specific AI agents
+- Monitor automation health
+- Manage campaign performance
+- Track leads and conversions
+- Manage client subscriptions and billing
+- Monitor message usage and API costs
+- Manage client support
+- Generate performance reports
+- Offer funnel optimization as a managed service
+
+The platform should support both a self-service SaaS model and an agency-managed service model.
+
+## 8. Technical Architecture & Suggested Stack
+
+Recommend a scalable and maintainable architecture.
+
+Potential stack:
+
+- Frontend: Next.js, React, TypeScript, Tailwind CSS
+- Backend: Node.js / NestJS
+- Database: PostgreSQL
+- ORM: Prisma
+- Workflow automation: n8n or a custom workflow engine
+- Queue processing: Redis and BullMQ
+- AI integration: OpenAI, Anthropic, or model-agnostic LLM provider architecture
+- Vector database: pgvector or equivalent
+- WhatsApp integration: Official Meta WhatsApp Cloud API or approved BSP
+- Authentication: Secure multi-tenant authentication and RBAC
+- Analytics: Dashboard and event-based funnel tracking
+- Hosting: AWS, Azure, or another scalable cloud infrastructure
+
+Evaluate whether n8n should be used as the orchestration layer or whether a custom workflow engine is preferable for a commercial multi-tenant SaaS product.
+
+## 9. Security, Reliability & Compliance
+
+The system must include:
+
+- Tenant-level data isolation
+- Secure API credential storage
+- Encryption of sensitive data
+- Role-based permissions
+- Audit logs
+- Webhook signature validation
+- Rate limiting
+- Retry and failure handling
+- Queue monitoring
+- AI usage tracking
+- WhatsApp messaging compliance
+- Consent and opt-out management
+- Backup and recovery
+- Data retention controls
+- Human approval for sensitive or high-impact actions
+
+## 10. Monetization Model
+
+Design a commercial model that MIN MURASU can offer to clients.
+
+Possible plans:
+
+- Starter: Basic WhatsApp automation and lead capture
+- Growth: AI-powered lead qualification, nurturing, and CRM
+- Professional: Advanced funnels, campaigns, analytics, and integrations
+- Enterprise: Custom workflows, integrations, dedicated support, and advanced automation
+
+Support:
+
+- Monthly subscription
+- Setup and onboarding fee
+- WhatsApp messaging charges
+- AI usage charges
+- Managed automation services
+- Custom funnel development
+- Campaign optimization services
+
+The platform should allow MIN MURASU to control pricing, usage limits, feature availability, and client-specific service packages.
+
+## 11. Product Development Deliverables
+
+Before development, produce:
+
+1. Product Requirements Document (PRD)
+2. Competitive analysis of 1Confirmed and similar platforms
+3. Product positioning and differentiation
+4. User personas and user journeys
+5. Functional module specifications
+6. System architecture
+7. Multi-tenant database schema
+8. API specifications
+9. WhatsApp integration architecture
+10. AI agent architecture
+11. Visual funnel builder UX/UI
+12. Admin portal and client dashboard design
+13. MVP feature prioritization
+14. Development roadmap
+15. Testing and deployment strategy
+16. Pricing and monetization strategy
+17. Security and compliance plan
+
+## 12. MVP Scope
+
+Build the initial version with the following capabilities:
+
+- Agency admin portal
+- Multi-client onboarding
+- Business profile configuration
+- WhatsApp Cloud API integration
+- Configurable visual sales funnel
+- Lead capture and qualification
+- AI-powered conversation assistant
+- Client-specific knowledge base
+- Automated follow-up workflows
+- Lightweight CRM
+- Human agent takeover
+- Basic conversion analytics
+- Industry funnel templates
+- Client-specific settings and branding
+
+The MVP must be designed so additional industries, integrations, workflow capabilities, and AI features can be introduced without redesigning the entire platform.
+
+## Final Instruction
+
+Act as a senior SaaS product architect, AI automation specialist, WhatsApp Business Platform expert, CRM architect, and product strategist.
+
+Evaluate the business opportunity, identify technical and commercial risks, and propose a practical architecture.
+
+Do not build a generic chatbot.
+
+Build a **configurable, AI-powered WhatsApp Sales Funnel & Customer Conversion Automation Platform for MIN MURASU**, capable of serving businesses across industries through reusable funnel templates, client-specific workflows, AI-powered engagement, and measurable conversion outcomes.
+
+Start by producing the PRD, product architecture, and MVP implementation plan before proceeding to coding.
