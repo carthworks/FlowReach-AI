@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Brand from "@/components/Brand";
+import AppHeader from "@/components/AppHeader";
 import { currentUser } from "@/lib/auth";
 import HowItWorks from "./HowItWorks";
 
@@ -17,28 +17,11 @@ export default async function HelpPage() {
   const user = await currentUser();
 
   return (
-    <div className="min-h-screen">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-3">
-          <Link href={user ? "/dashboard" : "/login"}>
-            <Brand />
-          </Link>
-          <div className="flex items-center gap-2">
-            {user ? (
-              <Link href="/dashboard" className="btn-ghost">
-                ← Back to Clients
-              </Link>
-            ) : (
-              <Link href="/login" className="btn-primary">
-                Sign in
-              </Link>
-            )}
-          </div>
-        </div>
-      </header>
+    <div>
+      <AppHeader user={user} />
 
       <div className="mx-auto grid max-w-7xl gap-6 p-6 pb-16 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start">
-        <aside className="card p-3 lg:sticky lg:top-6">
+        <aside className="card p-3 lg:sticky lg:top-20">
           <p className="px-3 pb-2 pt-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Contents
           </p>
@@ -72,7 +55,7 @@ export default async function HelpPage() {
         <HowItWorks />
 
         {/* 2. Quick Start */}
-        <section id="quick-start" className="card scroll-mt-6 space-y-4">
+        <section id="quick-start" className="card scroll-mt-20 space-y-4">
           <div>
             <h2 className="text-lg font-black text-navy">2. Quick Start (Test in Mock Mode)</h2>
             <p className="text-sm text-slate-600">
@@ -102,7 +85,7 @@ export default async function HelpPage() {
         </section>
 
         {/* 3. Built-in Lead Reply Workflow */}
-        <section id="workflow" className="card scroll-mt-6 space-y-4">
+        <section id="workflow" className="card scroll-mt-20 space-y-4">
           <div>
             <h2 className="text-lg font-black text-navy">3. Built-in &ldquo;Lead Reply&rdquo; Workflow</h2>
             <p className="text-sm text-slate-600">
@@ -150,7 +133,7 @@ export default async function HelpPage() {
         </section>
 
         {/* 4. What to Configure */}
-        <section id="configure" className="card scroll-mt-6 space-y-4">
+        <section id="configure" className="card scroll-mt-20 space-y-4">
           <div>
             <h2 className="text-lg font-black text-navy">4. What to Configure (Client Settings)</h2>
             <p className="text-sm text-slate-600">
@@ -193,7 +176,7 @@ export default async function HelpPage() {
         </section>
 
         {/* 5. Going Live with Meta */}
-        <section id="go-live" className="card scroll-mt-6 space-y-4">
+        <section id="go-live" className="card scroll-mt-20 space-y-4">
           <div>
             <h2 className="text-lg font-black text-navy">5. Going Live with Meta WhatsApp Cloud API</h2>
             <p className="text-sm text-slate-600">
@@ -223,7 +206,7 @@ export default async function HelpPage() {
         </section>
 
         {/* 6. Environment Variables */}
-        <section id="env" className="card scroll-mt-6 space-y-4">
+        <section id="env" className="card scroll-mt-20 space-y-4">
           <div>
             <h2 className="text-lg font-black text-navy">6. Environment Configuration (<code>.env</code>)</h2>
             <p className="text-sm text-slate-600">
@@ -276,7 +259,7 @@ export default async function HelpPage() {
         </section>
 
         {/* 7. Compliance & Troubleshooting */}
-        <section id="rules" className="card scroll-mt-6 space-y-4">
+        <section id="rules" className="card scroll-mt-20 space-y-4">
           <h2 className="text-lg font-black text-navy">7. Compliance Rules &amp; Troubleshooting</h2>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2 text-xs text-slate-700">

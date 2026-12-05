@@ -63,7 +63,7 @@ const MODES = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="card scroll-mt-6 space-y-8">
+    <section id="how-it-works" className="card scroll-mt-20 space-y-8">
       <div>
         <h2 className="text-lg font-black text-navy">1. How the App Works</h2>
         <p className="mt-1 max-w-3xl text-sm text-slate-600">

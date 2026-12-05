@@ -7,7 +7,7 @@ import { login } from "./actions";
 export default function LoginPage() {
   const [state, action, pending] = useActionState(login, { error: null, email: "" });
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
+    <main className="flex min-h-[70vh] items-center justify-center p-6">
       <form action={action} className="card w-full max-w-sm space-y-4 shadow-sm">
         <Brand />
         <h1 className="text-lg font-black text-navy">Sign in</h1>
