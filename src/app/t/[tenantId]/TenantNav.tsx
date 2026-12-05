@@ -23,6 +23,9 @@ export default function TenantNav({ tenantId }: { tenantId: string }) {
           </Link>
         );
       })}
+      <Link href="/help" className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${path.startsWith("/help") ? "bg-navy text-white" : "text-slate-600 hover:bg-slate-100"}`}>
+        Help
+      </Link>
     </nav>
   );
 }

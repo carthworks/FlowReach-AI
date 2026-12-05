@@ -56,6 +56,11 @@ npm run typecheck
 
 `npm run smoke` needs `WA_APP_SECRET` and `WA_VERIFY_TOKEN` set in `.env`, since it sends signed webhooks.
 
+## Deploy to a server
+
+See **[DEPLOY.md](DEPLOY.md)**: one Ubuntu server with Docker runs the web app, worker,
+Postgres, Redis and Caddy (automatic HTTPS). `GET /api/health` reports database and Redis status.
+
 ## Going live with Meta (when ready)
 
 1. **Meta Business account:** verify Min Murasu (or the client) in Meta Business Manager.
@@ -63,8 +68,8 @@ npm run typecheck
    It gives a free test number, a **Phone number ID** and a **WhatsApp Business Account ID**.
 3. **Permanent token:** in Business Settings → System users, create a system user with
    `whatsapp_business_messaging` and `whatsapp_business_management`, and generate a token.
-4. **Webhook:** expose the app over HTTPS (deploy it, or use a tunnel such as `cloudflared` or `ngrok`
-   in development). In the app's WhatsApp → Configuration, set the callback URL to
+4. **Webhook:** expose the app over HTTPS (deploy it with [DEPLOY.md](DEPLOY.md), or use a tunnel such as
+   `cloudflared` or `ngrok` in development). In the app's WhatsApp → Configuration, set the callback URL to
    `https://YOUR-DOMAIN/api/webhooks/whatsapp`, the verify token to `WA_VERIFY_TOKEN`,
    and subscribe to **messages**. Put the app's **App secret** in `WA_APP_SECRET`.
 5. **Template:** create and get approval for a utility template named `lead_follow_up`

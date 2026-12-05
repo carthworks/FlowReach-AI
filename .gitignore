@@ -64,3 +64,8 @@ final/
 
 node_modules/
 
+
+# FlowReach production secrets and database backups
+.env.production
+backups/
+!.env.production.example

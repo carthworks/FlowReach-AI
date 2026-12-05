@@ -1,0 +1,87 @@
+# Production stack for one server. Usage (see DEPLOY.md):
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+name: flowreach
+
+x-app: &app
+  build: .
+  image: flowreach-app
+  restart: unless-stopped
+  env_file: .env.production
+  environment:
+    NODE_ENV: production
+    DATABASE_URL: postgresql://flowreach:${POSTGRES_PASSWORD}@postgres:5432/flowreach
+    REDIS_URL: redis://redis:6379
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  web:
+    <<: *app
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    <<: *app
+    command: ["node_modules/.bin/tsx", "src/worker/index.ts"]
+
+  # One-off: docker compose -f docker-compose.prod.yml --env-file .env.production run --rm migrate
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["node_modules/.bin/drizzle-kit", "push", "--force"]
+    profiles: ["tools"]
+
+  # One-off: docker compose -f docker-compose.prod.yml --env-file .env.production run --rm seed
+  seed:
+    <<: *app
+    restart: "no"
+    command: ["node_modules/.bin/tsx", "scripts/seed.ts"]
+    profiles: ["tools"]
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: flowreach
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: flowreach
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flowreach -d flowreach"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redisdata:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Automatic HTTPS (Let's Encrypt) in front of the web app. Only ports 80 and 443 are public.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on: [web]
+
+volumes:
+  pgdata:
+  redisdata:
+  caddydata:
+  caddyconfig:

@@ -40,10 +40,13 @@ export default async function Dashboard() {
     <div className="mx-auto max-w-5xl p-6">
       <header className="mb-8 flex items-center justify-between">
         <Brand />
-        <form action={logout} className="flex items-center gap-3 text-sm text-slate-500">
+        <div className="flex items-center gap-3 text-sm text-slate-500">
           <span>{user.name}{user.isAgencyAdmin && " · Agency admin"}</span>
-          <button className="btn-ghost">Sign out</button>
-        </form>
+          <Link href="/help" className="btn-ghost">Help</Link>
+          <form action={logout}>
+            <button className="btn-ghost">Sign out</button>
+          </form>
+        </div>
       </header>
 
       <h1 className="mb-4 text-2xl font-black text-navy">Clients</h1>
