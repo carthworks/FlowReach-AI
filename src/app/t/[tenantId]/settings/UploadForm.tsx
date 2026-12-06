@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useRef } from "react";
+import { showToast } from "@/components/Toast";
 
 const CATEGORIES = [
   { value: "price_list", label: "Price list" },
@@ -14,7 +15,12 @@ export default function UploadForm({ action }: { action: (prev: string | null, f
   const formRef = useRef<HTMLFormElement>(null);
   const [error, submit, pending] = useActionState(async (prev: string | null, form: FormData) => {
     const result = await action(prev, form);
-    if (!result) formRef.current?.reset();
+    if (!result) {
+      formRef.current?.reset();
+      showToast("PDF uploaded to Documents library.", "success");
+    } else {
+      showToast(result, "error");
+    }
     return result;
   }, null);
 

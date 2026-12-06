@@ -8,7 +8,9 @@ const SECTIONS = [
   { id: "quick-start", label: "Quick start" },
   { id: "workflow", label: "Lead Reply flow" },
   { id: "configure", label: "What to configure" },
+  { id: "templates", label: "Workflows & templates" },
   { id: "go-live", label: "Go live with Meta" },
+  { id: "vercel", label: "Deploy on Vercel" },
   { id: "env", label: "Environment (.env)" },
   { id: "rules", label: "Safety & troubleshooting" },
 ];
@@ -64,7 +66,7 @@ export default async function HelpPage() {
           </div>
           <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700">
             <li>
-              Open <strong>Clients</strong> (<code>/dashboard</code>) and select <strong>Demo Business</strong> (or add a new client as an Agency Admin).
+              Open <strong>Clients</strong> (<code>/dashboard</code>) and select <strong>Demo Business</strong>, or click <strong>+ Add Client</strong> (Agency Admin) to open the onboarding modal — pick an industry (auto-matches the starter workflow template), choose Mock or Live Meta API, and optionally create a client-owner login.
             </li>
             <li>
               Go to the <strong>Simulator</strong> tab and send <code>Hi</code> to trigger the welcome message and interactive buttons.
@@ -178,10 +180,39 @@ export default async function HelpPage() {
           </div>
         </section>
 
+        {/* 4. Visual Workflow Editor & Industry Templates */}
+        <section id="templates" className="card scroll-mt-20 space-y-4">
+          <div>
+            <h2 className="text-lg font-black text-navy">5. Visual Workflow Editor &amp; Industry Templates</h2>
+            <p className="text-sm text-slate-600">
+              Open any client and click the <strong>Workflows</strong> tab to customize every step without touching code, or install a ready-to-launch industry pack.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { ind: "Services & Local", name: "Lead Reply", desc: "Welcome → Price list / PDFs or call booking → team alert." },
+              { ind: "Clinics & Diagnostics", name: "Clinic Appointment Booking", desc: "Consultation intake → preferred slot → reception alert." },
+              { ind: "E-Commerce & D2C", name: "COD Order Confirmation", desc: "Confirm COD, update delivery address, or capture cancel reason." },
+              { ind: "Real Estate", name: "Real Estate Site Visit", desc: "Project brochure → budget qualification → site visit slot." },
+              { ind: "Education & Coaching", name: "Education & Counseling", desc: "Course brochure → program interest → counseling call." },
+              { ind: "B2B & SaaS", name: "B2B & SaaS Demo Booking", desc: "Product deck → company & team size → live demo slot." },
+            ].map((t) => (
+              <div key={t.name} className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                <p className="text-[10px] font-bold uppercase tracking-wide text-brand">{t.ind}</p>
+                <p className="mt-0.5 text-xs font-bold text-navy">{t.name}</p>
+                <p className="mt-1 text-[11px] leading-snug text-slate-600">{t.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="rounded-xl bg-sky-50 p-3.5 text-xs text-slate-700">
+            <strong>Safe Immutable Versioning:</strong> Clicking <strong>Publish New Version</strong> creates a new version (<code>v2</code>, <code>v3</code>…) without breaking leads already in progress. You can restore any earlier version with one click.
+          </div>
+        </section>
+
         {/* 5. Going Live with Meta */}
         <section id="go-live" className="card scroll-mt-20 space-y-4">
           <div>
-            <h2 className="text-lg font-black text-navy">5. Going Live with Meta WhatsApp Cloud API</h2>
+            <h2 className="text-lg font-black text-navy">6. Going Live with Meta WhatsApp Cloud API</h2>
             <p className="text-sm text-slate-600">
               Complete these steps when connecting a real business WhatsApp number:
             </p>
@@ -208,10 +239,26 @@ export default async function HelpPage() {
           </ol>
         </section>
 
-        {/* 6. Environment Variables */}
+        {/* 6. Deploying on Vercel */}
+        <section id="vercel" className="card scroll-mt-20 space-y-4">
+          <div>
+            <h2 className="text-lg font-black text-navy">7. Deploying on Vercel (Serverless Mode)</h2>
+            <p className="text-sm text-slate-600">
+              FlowReach AI runs natively on Vercel with a managed PostgreSQL database (Neon, Supabase, or Prisma Postgres) — no Redis server or background worker needed.
+            </p>
+          </div>
+          <ol className="list-decimal space-y-1.5 pl-5 text-xs text-slate-700">
+            <li>Set <code>DATABASE_URL</code>, <code>INLINE_QUEUE=&quot;true&quot;</code>, <code>SESSION_SECRET</code>, <code>APP_ENCRYPTION_KEY</code>, and <code>CRON_SECRET</code> in Vercel Project Settings (see <code>.env.vercel.example</code>).</li>
+            <li>Push the schema &amp; seed once: <code>npm run db:push</code> and <code>npm run db:seed</code>.</li>
+            <li><code>vercel.json</code> schedules <code>/api/cron/timers</code> for follow-up nudges, and <code>/api/health</code> reports <code>queue: &quot;inline&quot;</code>.</li>
+            <li>For live PDFs on Vercel, host your PDF at a public <code>https://</code> URL (e.g., R2, S3, or Vercel Blob) and paste it in <strong>Settings</strong>.</li>
+          </ol>
+        </section>
+
+        {/* 7. Environment Variables */}
         <section id="env" className="card scroll-mt-20 space-y-4">
           <div>
-            <h2 className="text-lg font-black text-navy">6. Environment Configuration (<code>.env</code>)</h2>
+            <h2 className="text-lg font-black text-navy">8. Environment Configuration (<code>.env</code>)</h2>
             <p className="text-sm text-slate-600">
               Server-level settings live in <code>.env</code> (copied from <code>.env.example</code>). Restart the app and worker after any edit.
             </p>
@@ -232,9 +279,14 @@ export default async function HelpPage() {
                   <td className="py-2">Docker Compose defaults to port <code>5433</code></td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-4 font-mono font-semibold text-navy">REDIS_URL</td>
-                  <td className="py-2 pr-4">Redis connection for BullMQ queues</td>
-                  <td className="py-2">Docker Compose defaults to port <code>6381</code></td>
+                  <td className="py-2 pr-4 font-mono font-semibold text-navy">REDIS_URL / INLINE_QUEUE</td>
+                  <td className="py-2 pr-4">Queue backend (Redis/BullMQ locally, or inline on Vercel)</td>
+                  <td className="py-2">Docker Compose uses port <code>6381</code>; set <code>INLINE_QUEUE=&quot;true&quot;</code> for serverless</td>
+                </tr>
+                <tr>
+                  <td className="py-2 pr-4 font-mono font-semibold text-navy">CRON_SECRET / APP_URL</td>
+                  <td className="py-2 pr-4">Secures <code>/api/cron/timers</code> &amp; sets public URL for document links</td>
+                  <td className="py-2"><code>APP_URL</code> auto-detects <code>VERCEL_PROJECT_PRODUCTION_URL</code> on Vercel</td>
                 </tr>
                 <tr>
                   <td className="py-2 pr-4 font-mono font-semibold text-navy">SESSION_SECRET</td>
@@ -263,7 +315,7 @@ export default async function HelpPage() {
 
         {/* 7. Compliance & Troubleshooting */}
         <section id="rules" className="card scroll-mt-20 space-y-4">
-          <h2 className="text-lg font-black text-navy">7. Compliance Rules &amp; Troubleshooting</h2>
+          <h2 className="text-lg font-black text-navy">9. Compliance Rules &amp; Troubleshooting</h2>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2 text-xs text-slate-700">
               <h3 className="text-sm font-bold text-navy">Built-in WhatsApp Guardrails</h3>
@@ -277,7 +329,8 @@ export default async function HelpPage() {
             <div className="space-y-2 text-xs text-slate-700">
               <h3 className="text-sm font-bold text-navy">Common Issues</h3>
               <ul className="list-disc space-y-1.5 pl-4">
-                <li><strong>No reply in Simulator:</strong> Check that <code>npm run worker</code> is running and Docker Compose (Postgres + Redis) is up.</li>
+                <li><strong>No reply in Simulator (local PC):</strong> Run <code>app-run.bat</code> on Windows (or start <code>npm run worker</code> alongside <code>npm run dev</code>) and ensure Docker Compose is up.</li>
+                <li><strong>Startup env error:</strong> FlowReach validates required secrets at boot — ensure <code>DATABASE_URL</code>, <code>SESSION_SECRET</code>, and <code>APP_ENCRYPTION_KEY</code> are set (16+ chars, not <code>change-me</code>).</li>
                 <li><strong>Wrong email or password on login:</strong> Ensure <code>SEED_ADMIN_PASSWORD</code> in <code>.env</code> is not <code>change-me</code>, then run <code>npm run db:seed</code>.</li>
                 <li><strong>Live messages not arriving:</strong> Verify webhook URL is HTTPS, <code>WA_APP_SECRET</code> matches Meta App Secret, and client Mode is set to <strong>Live</strong>.</li>
               </ul>

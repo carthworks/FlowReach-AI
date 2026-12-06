@@ -1,5 +1,6 @@
 import AutoRefresh from "@/components/AutoRefresh";
 import ChatThread from "@/components/ChatThread";
+import EmptyState from "@/components/EmptyState";
 import { requireTenant } from "@/lib/auth";
 import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
@@ -20,7 +21,17 @@ export default async function Simulator({
   const name = sp.name ?? "Test Customer";
 
   if (tenant.waAccount?.mode !== "mock") {
-    return <div className="card text-sm text-slate-600">The simulator is turned off in live mode. Switch the client back to mock mode in Settings to test.</div>;
+    return (
+      <div className="card">
+        <EmptyState
+          icon="📡"
+          title="Simulator is paused in Live mode"
+          description="This client is connected to the live Meta WhatsApp Cloud API. Switch back to Mock mode in Settings if you want to run local test chats."
+          actionLabel="Open Settings"
+          actionHref={`/t/${tenantId}/settings`}
+        />
+      </div>
+    );
   }
 
   const contact = await db.query.contacts.findFirst({
@@ -80,7 +91,7 @@ export default async function Simulator({
                 <input type="hidden" name="name" value={name} />
                 <input type="hidden" name="buttonId" value={b.id} />
                 <input type="hidden" name="buttonTitle" value={b.title} />
-                <button className="rounded-full border border-brand bg-white px-3 py-1.5 text-xs font-bold text-brand hover:bg-sky-50">{b.title}</button>
+                <button className="rounded-full border border-brand bg-white px-3 py-1.5 text-xs font-bold text-brand shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-sky-50 active:scale-95">{b.title}</button>
               </form>
             ))}
           </div>

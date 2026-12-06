@@ -6,6 +6,7 @@ import { and, count, desc, eq, gte, inArray, isNotNull, sql } from "drizzle-orm"
 import { db } from "@/lib/db";
 import { consentEvents, contacts, conversations, leads, messages, tenants } from "@/db/schema";
 import { QUEUE, queue } from "@/lib/queue";
+import { env } from "@/lib/env";
 
 const TZ = process.env.APP_TIMEZONE ?? "Asia/Kolkata";
 const DAY = 24 * 60 * 60 * 1000;
@@ -182,6 +183,9 @@ export async function getInsights(tenantIds: string[]): Promise<Insights> {
 
 /** Is a worker connected, and are messages piling up? Never throws: Redis down → unknown. */
 async function workerHealth(): Promise<Insights["worker"]> {
+  if (env.useInlineQueue()) {
+    return { running: true, waiting: 0, failed: 0 };
+  }
   try {
     const q = queue(QUEUE.outbound);
     const [workers, counts, inbound] = await Promise.all([

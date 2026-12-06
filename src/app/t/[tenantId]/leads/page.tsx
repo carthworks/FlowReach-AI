@@ -75,7 +75,10 @@ export default async function Leads({ params }: { params: Promise<{ tenantId: st
                 <td className="px-4 py-3 font-mono text-xs">{l.stepId}</td>
                 <td className="px-4 py-3 text-right font-bold">{l.score}</td>
                 <td className="px-4 py-3 text-xs text-slate-600">
-                  {Object.entries(l.fields ?? {}).map(([k, v]) => `${k.replace("_", " ")}: ${v}`).join(" · ") || "—"}
+                  {Object.entries(l.fields ?? {})
+                    .filter(([k]) => !k.startsWith("_"))
+                    .map(([k, v]) => `${k.replace("_", " ")}: ${v}`)
+                    .join(" · ") || "—"}
                 </td>
                 <td className="px-4 py-3 text-xs">{l.source ?? "—"}</td>
                 <td className="px-4 py-3 text-xs text-slate-500">{l.updatedAt.toLocaleString("en-IN")}</td>

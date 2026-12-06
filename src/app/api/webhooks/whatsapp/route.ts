@@ -5,6 +5,7 @@ import { handleWebhookBody } from "@/services/automation";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 /** Meta's one-time verification handshake when you register the webhook URL. */
 export function GET(req: NextRequest) {

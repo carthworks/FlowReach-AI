@@ -13,6 +13,8 @@ import {
   type Lead,
 } from "@/db/schema";
 import { QUEUE, queue, timerJobId, type InboundJob, type OutboundJob, type TimerJob } from "@/lib/queue";
+import { env } from "@/lib/env";
+import { sendQueuedMessage } from "./outbound";
 import { detectConsentKeyword, isWindowOpen } from "@/engine/guards";
 import { initialState, runFunnel } from "@/engine/interpreter";
 import type { EngineAction, EngineEvent, FunnelDefinition, LeadState } from "@/engine/types";
@@ -30,8 +32,12 @@ export async function handleWebhookBody(body: unknown): Promise<{ queued: number
   for (const batch of parseWebhook(body)) {
     for (const message of batch.messages) {
       const job: InboundJob = { phoneNumberId: batch.phoneNumberId, message };
-      // jobId dedupes Meta's retries at the queue level too.
-      await queue(QUEUE.inbound).add("inbound", job, { jobId: `in-${message.waMessageId.replace(/[^\w.-]/g, "_")}` });
+      if (env.useInlineQueue()) {
+        await processInbound(job);
+      } else {
+        // jobId dedupes Meta's retries at the queue level too.
+        await queue(QUEUE.inbound).add("inbound", job, { jobId: `in-${message.waMessageId.replace(/[^\w.-]/g, "_")}` });
+      }
       queued++;
     }
     for (const s of batch.statuses) {
@@ -220,11 +226,17 @@ async function executeActions(lead: Lead, def: FunnelDefinition, contact: Contac
         break;
       }
       case "schedule_timer": {
-        const job: TimerJob = { leadId: lead.id, stepId: a.stepId };
-        const jobId = timerJobId(lead.id, a.stepId);
-        const old = await queue(QUEUE.timers).getJob(jobId);
-        if (old) await old.remove().catch(() => undefined);
-        await queue(QUEUE.timers).add("timer", job, { jobId, delay: a.afterMinutes * 60_000 });
+        if (env.useInlineQueue()) {
+          const dueAt = new Date(Date.now() + a.afterMinutes * 60_000).toISOString();
+          const nextFields = { ...(lead.fields ?? {}), _timerStep: a.stepId, _timerDueAt: dueAt };
+          await db.update(leads).set({ fields: nextFields }).where(eq(leads.id, lead.id));
+        } else {
+          const job: TimerJob = { leadId: lead.id, stepId: a.stepId };
+          const jobId = timerJobId(lead.id, a.stepId);
+          const old = await queue(QUEUE.timers).getJob(jobId);
+          if (old) await old.remove().catch(() => undefined);
+          await queue(QUEUE.timers).add("timer", job, { jobId, delay: a.afterMinutes * 60_000 });
+        }
         break;
       }
       case "cancel_timers":
@@ -242,11 +254,43 @@ async function executeActions(lead: Lead, def: FunnelDefinition, contact: Contac
 }
 
 async function cancelTimers(lead: Lead, def?: FunnelDefinition) {
+  if (env.useInlineQueue()) {
+    const current = { ...(lead.fields ?? {}) };
+    if ("_timerStep" in current || "_timerDueAt" in current) {
+      delete current._timerStep;
+      delete current._timerDueAt;
+      await db.update(leads).set({ fields: current }).where(eq(leads.id, lead.id));
+    }
+    return;
+  }
   const stepIds = def ? Object.keys(def.steps) : [lead.stepId];
   for (const stepId of stepIds) {
     const job = await queue(QUEUE.timers).getJob(timerJobId(lead.id, stepId));
     if (job) await job.remove().catch(() => undefined);
   }
+}
+
+/** Serverless cron helper: fires any due follow-up timers stored on active leads. */
+export async function processDueInlineTimers(): Promise<number> {
+  const active = await db.query.leads.findMany({
+    where: and(eq(leads.status, "active"), eq(leads.awaiting, true)),
+    limit: 200,
+  });
+  const now = Date.now();
+  let processed = 0;
+  for (const lead of active) {
+    const fields = lead.fields ?? {};
+    const stepId = fields._timerStep;
+    const dueAt = fields._timerDueAt ? Date.parse(fields._timerDueAt) : NaN;
+    if (!stepId || Number.isNaN(dueAt) || dueAt > now) continue;
+    const cleaned = { ...fields };
+    delete cleaned._timerStep;
+    delete cleaned._timerDueAt;
+    await db.update(leads).set({ fields: cleaned }).where(eq(leads.id, lead.id));
+    await processTimer({ leadId: lead.id, stepId });
+    processed++;
+  }
+  return processed;
 }
 
 async function setConsent(contact: Contact, kind: Contact["consent"], source: string): Promise<Contact> {
@@ -274,7 +318,11 @@ export async function enqueueOut(
     .values({ tenantId, conversationId, direction: "out", kind: payload.kind, text, payload: { ...payload, ...meta }, status: "queued", sentBy })
     .returning();
   await db.update(conversations).set({ lastMessageAt: new Date() }).where(eq(conversations.id, conversationId));
-  const job: OutboundJob = { messageId: msg.id };
-  await queue(QUEUE.outbound).add("send", job, { jobId: `out-${msg.id}` });
+  if (env.useInlineQueue()) {
+    await sendQueuedMessage(msg.id).catch(() => undefined);
+  } else {
+    const job: OutboundJob = { messageId: msg.id };
+    await queue(QUEUE.outbound).add("send", job, { jobId: `out-${msg.id}` });
+  }
   return msg;
 }

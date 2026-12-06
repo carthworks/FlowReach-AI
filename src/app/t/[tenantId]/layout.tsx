@@ -39,7 +39,7 @@ export default async function TenantLayout({ children, params }: { children: Rea
           <TenantNav tenantId={tenant.id} needsReply={waiting?.n ?? 0} />
         </div>
       </div>
-      <main className="mx-auto max-w-7xl p-4 sm:p-6">{children}</main>
+      <main className="mx-auto max-w-7xl p-4 pb-24 sm:p-6 md:pb-6">{children}</main>
     </>
   );
 }

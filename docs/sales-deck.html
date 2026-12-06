@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FlowReach AI — WhatsApp Sales Funnel & Business Automation | MIN MURASU</title>
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    :root {
+      --navy: #0d2040;
+      --navy-deep: #07142b;
+      --brand: #0082ca;
+      --brand-light: #e0f2fe;
+      --accent: #f58220;
+      --accent-light: #fff7ed;
+      --wa: #25d366;
+      --wa-dark: #075e54;
+      --chat-bg: #ece5dd;
+      --bubble-out: #dcf8c6;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-800: #1e293b;
+    }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: #0f172a;
+      color: var(--slate-800);
+    }
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+      padding: 0.55in 0.7in 0.5in 0.7in;
+    }
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .slide-dark {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, #112d5c 100%);
+      color: #ffffff;
+    }
+    .slide-soft {
+      background: linear-gradient(180deg, #ffffff 0%, var(--slate-50) 100%);
+    }
+
+    /* Header & Footer Chrome */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.28in;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .slide-dark .brand-chip {
+      color: #ffffff;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--wa);
+      display: inline-block;
+    }
+    .slide-footer {
+      margin-top: auto;
+      padding-top: 0.16in;
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--slate-500);
+    }
+    .slide-dark .slide-footer {
+      border-top-color: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 46px;
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .slide-dark h2 {
+      color: #ffffff;
+    }
+    .subtitle {
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--slate-600);
+      margin-top: 8px;
+      max-width: 8.8in;
+    }
+    .slide-dark .subtitle {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Layout Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.34in;
+      flex: 1;
+      align-items: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.24in;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.2in;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 0.24in;
+      box-shadow: 0 4px 14px rgba(13, 32, 64, 0.04);
+    }
+    .card-dark {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 0.24in;
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .pill-wa { background: rgba(37, 211, 102, 0.18); color: #16a34a; }
+    .slide-dark .pill-wa { background: rgba(37, 211, 102, 0.2); color: #86efac; }
+    .pill-brand { background: var(--brand-light); color: var(--brand); }
+    .pill-accent { background: var(--accent-light); color: var(--accent); }
+
+    /* Decorative Glow */
+    .glow-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Stat Big */
+    .stat-num {
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--navy);
+    }
+    .stat-num.accent { color: var(--accent); }
+    .stat-num.brand { color: var(--brand); }
+    .stat-num.wa { color: #16a34a; }
+
+    /* Phone Mockup */
+    .phone {
+      width: 3.6in;
+      margin: 0 auto;
+      border-radius: 28px;
+      border: 6px solid #1e293b;
+      background: var(--chat-bg);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(13, 32, 64, 0.18);
+    }
+    .phone-bar {
+      background: var(--wa-dark);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .phone-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--wa);
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bubble {
+      max-width: 86%;
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 11px;
+      line-height: 1.4;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .bubble-in {
+      align-self: flex-start;
+      background: #ffffff;
+      color: var(--slate-800);
+      border-top-left-radius: 3px;
+    }
+    .bubble-out {
+      align-self: flex-end;
+      background: var(--bubble-out);
+      color: var(--slate-800);
+      border-top-right-radius: 3px;
+    }
+    .wa-btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .wa-btn {
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 10.5px;
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+    .wa-pdf {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(13, 32, 64, 0.06);
+      padding: 6px 8px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      font-weight: 700;
+      font-size: 10.5px;
+    }
+
+    /* Lists */
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--slate-800);
+    }
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(37, 211, 102, 0.16);
+      color: #15803d;
+      font-weight: 900;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Pricing Highlight */
+    .plan-featured {
+      border: 2px solid var(--brand);
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 35%);
+      position: relative;
+    }
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <section class="slide slide-dark">
+    <div class="glow-circle" style="width: 5.5in; height: 5.5in; right: -1.2in; top: -1.2in; background: radial-gradient(circle, rgba(0,130,202,0.32) 0%, rgba(0,130,202,0) 70%);"></div>
+    <div class="glow-circle" style="width: 4.2in; height: 4.2in; left: -1in; bottom: -1.4in; background: radial-gradient(circle, rgba(245,130,32,0.22) 0%, rgba(245,130,32,0) 70%);"></div>
+
+    <div class="slide-header">
+      <div class="brand-chip">
+        <span class="brand-dot"></span>
+        <span>MIN MURASU · DIGITAL MARKETING &amp; AI AUTOMATION</span>
+      </div>
+      <span class="pill pill-wa">Official Meta WhatsApp Cloud API</span>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 9.8in; z-index: 1;">
+      <p class="eyebrow" style="margin-bottom: 14px;">Introducing FlowReach AI</p>
+      <h1>Turn Every WhatsApp Enquiry Into a Qualified Customer — Automatically.</h1>
+      <p class="subtitle" style="font-size: 17px; margin-top: 18px; max-width: 8.2in;">
+        Instant 24/7 replies, interactive price lists &amp; brochures, automated follow-up nudges, lead scoring,
+        and seamless human handover — built specifically for high-growth businesses.
+      </p>
+
+      <div class="grid-3" style="margin-top: 0.48in; max-width: 9.2in;">
+        <div class="card-dark">
+          <div style="font-size: 28px; font-weight: 900; color: #86efac;">&lt; 3 sec</div>
+          <div style="font-size: 12px; color: rgba(255,255,255,0.78); margin-top: 4px;">Average automated first response time, 24/7</div>
+        </div>
+        <div class="card-dark">
+          <div style="font-size: 28px; font-weight: 900; color: #7dd3fc;">98%</div>
+          <div style="font-size: 12px; color: rgba(255,255,255,0.78); margin-top: 4px;">WhatsApp message open rate vs. 20% for email</div>
+        </div>
+        <div class="card-dark">
+          <div style="font-size: 28px; font-weight: 900; color: #fdba74;">7 Days</div>
+          <div style="font-size: 12px; color: rgba(255,255,255,0.78); margin-top: 4px;">From discovery to live automated sales funnel</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>minmurasu.digital/services/ai-business-automation</span>
+      <span>FlowReach AI · Client Sales Deck</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: THE PROBLEM ==================== -->
+  <section class="slide slide-soft">
+    <div class="slide-header">
+      <span class="eyebrow">The Hidden Revenue Leak</span>
+      <div class="brand-chip"><span class="brand-dot"></span><span>FlowReach AI</span></div>
+    </div>
+
+    <h2>Why Businesses Lose 60%+ of Their Best Leads</h2>
+    <p class="subtitle">
+      You spend heavily on Instagram Ads, Google Ads, and referrals — yet most enquiries slip away inside chaotic WhatsApp chats.
+    </p>
+
+    <div class="grid-2" style="margin-top: 0.25in; align-items: stretch;">
+      <div style="display: flex; flex-direction: column; gap: 0.18in;">
+        <div class="card" style="border-left: 4px solid var(--accent);">
+          <div style="font-size: 15px; font-weight: 800; color: var(--navy);">1. Slow Replies Kill Buying Intent</div>
+          <p style="font-size: 13px; color: var(--slate-600); margin-top: 5px;">
+            Leads messaging after 7 PM or during busy hours wait hours for a reply — by then, they have already messaged two competitors.
+          </p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--accent);">
+          <div style="font-size: 15px; font-weight: 800; color: var(--navy);">2. Zero Follow-Up Discipline</div>
+          <p style="font-size: 13px; color: var(--slate-600); margin-top: 5px;">
+            80% of sales happen after the 2nd–4th touchpoint, yet busy sales teams rarely follow up with enquiries that stopped replying.
+          </p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--accent);">
+          <div style="font-size: 15px; font-weight: 800; color: var(--navy);">3. Repetitive Manual Copy-Pasting</div>
+          <p style="font-size: 13px; color: var(--slate-600); margin-top: 5px;">
+            Staff waste hours every day sending the same price lists, brochures, and location pins to unqualified window-shoppers.
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="background: var(--navy); color: #ffffff; display: flex; flex-direction: column; justify-content: center; gap: 0.26in; padding: 0.36in;">
+        <span class="pill pill-wa" style="align-self: flex-start;">The Speed-to-Lead Reality</span>
+        <div>
+          <div style="font-size: 54px; font-weight: 900; color: #fdba74; line-height: 1;">21×</div>
+          <p style="font-size: 15px; color: rgba(255,255,255,0.88); margin-top: 8px; line-height: 1.45;">
+            More likely to qualify a lead when you respond within <strong>5 minutes</strong> instead of 30 minutes.
+          </p>
+        </div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.16); padding-top: 0.2in;">
+          <p style="font-size: 13.5px; color: rgba(255,255,255,0.75); line-height: 1.55;">
+            <strong>Result without automation:</strong> Rising ad costs, burned-out receptionists, unrecorded leads on personal phones, and unpredictable monthly sales.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>MIN MURASU · FlowReach AI</span>
+      <span>02 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: THE SOLUTION ==================== -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="eyebrow">The Solution</span>
+      <div class="brand-chip"><span class="brand-dot"></span><span>FlowReach AI</span></div>
+    </div>
+
+    <h2>Not a Basic Chatbot — A Complete WhatsApp Sales Funnel</h2>
+    <p class="subtitle">
+      FlowReach AI guides every prospect from first message to booked appointment, confirmed order, or qualified sales call on autopilot.
+    </p>
+
+    <div class="grid-3" style="margin-top: 0.34in; flex: 1; align-content: start;">
+      <div class="card">
+        <span class="pill pill-brand">Instant Engagement</span>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 12px;">Interactive Guided Replies</h3>
+        <p style="font-size: 12.8px; color: var(--slate-600); margin-top: 6px; line-height: 1.5;">
+          Greets leads by name in under 3 seconds with tap-friendly buttons (Price List, Book a Call, Talk to Team) — zero typing friction.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill pill-wa">Document Delivery</span>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 12px;">Auto-Send PDFs &amp; Catalogues</h3>
+        <p style="font-size: 12.8px; color: var(--slate-600); margin-top: 6px; line-height: 1.5;">
+          Instantly delivers your latest price list, brochure, or course syllabus PDF directly inside WhatsApp the moment a customer asks.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill pill-accent">Smart Nurturing</span>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 12px;">Automated Follow-Up Timers</h3>
+        <p style="font-size: 12.8px; color: var(--slate-600); margin-top: 6px; line-height: 1.5;">
+          If a prospect stops replying, FlowReach automatically sends a polite reminder after 60–120 minutes — using approved Meta templates after 24h.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill pill-brand">Lead Qualification</span>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 12px;">Automatic Scoring &amp; Capture</h3>
+        <p style="font-size: 12.8px; color: var(--slate-600); margin-top: 6px; line-height: 1.5;">
+          Captures preferred call times, budgets, or treatment needs and scores every lead so your sales team calls hot prospects first.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill pill-wa">Human Takeover</span>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 12px;">Shared Team Inbox</h3>
+        <p style="font-size: 12.8px; color: var(--slate-600); margin-top: 6px; line-height: 1.5;">
+          Customers can type <em>&ldquo;agent&rdquo;</em> anytime to reach a human. Your team replies from one shared inbox and hands back to automation with 1 click.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill pill-accent">Zero Code Edits</span>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 12px;">Visual Workflow Editor</h3>
+        <p style="font-size: 12.8px; color: var(--slate-600); margin-top: 6px; line-height: 1.5;">
+          Customize messages, buttons, scores, and follow-up timers anytime with immutable versioning and safe rollback.
+        </p>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>MIN MURASU · FlowReach AI</span>
+      <span>03 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: LIVE CUSTOMER EXPERIENCE ==================== -->
+  <section class="slide slide-soft">
+    <div class="slide-header">
+      <span class="eyebrow">Customer Experience</span>
+      <div class="brand-chip"><span class="brand-dot"></span><span>FlowReach AI</span></div>
+    </div>
+
+    <div class="grid-2" style="gap: 0.5in;">
+      <div>
+        <h2>What Your Customers Experience in Real Time</h2>
+        <p class="subtitle" style="margin-bottom: 0.28in;">
+          A frictionless, native WhatsApp conversation that feels fast, helpful, and human — while quietly qualifying the lead in the background.
+        </p>
+        <ul class="check-list">
+          <li>
+            <span class="check-icon">✓</span>
+            <span><strong>Zero waiting:</strong> Instant personalized greeting triggered from your Instagram Ad, website button, or QR code.</span>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <span><strong>One-tap choices:</strong> Interactive WhatsApp buttons increase reply rates by 3× compared to open-ended text menus.</span>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <span><strong>Instant proof:</strong> Price list PDF or project brochure arrives immediately while interest is highest.</span>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <span><strong>Hot lead alert:</strong> As soon as they share a preferred call slot, the lead reaches <strong>Score 50</strong> and flags your team in Inbox.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="phone">
+          <div class="phone-bar">
+            <div class="phone-avatar">MM</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 800;">Your Business Official ✓</div>
+              <div style="font-size: 10px; opacity: 0.8;">WhatsApp Business Account</div>
+            </div>
+          </div>
+          <div class="phone-body">
+            <div class="bubble bubble-out">Hi, saw your Instagram ad. Can you share details?</div>
+            <div class="bubble bubble-in">
+              Hi Priya, thanks for your enquiry! Would you like our details now, or a quick call with our team?
+              <div class="wa-btn-row">
+                <div class="wa-btn">Send Price List</div>
+                <div class="wa-btn">Book a Call</div>
+                <div class="wa-btn">Talk to our team</div>
+              </div>
+            </div>
+            <div class="bubble bubble-out">Send Price List</div>
+            <div class="bubble bubble-in">
+              <div class="wa-pdf">📄 Price-List-2026.pdf · 1.2 MB</div>
+              Here are our latest packages. Ready to book a quick call?
+            </div>
+            <div class="bubble bubble-out">Tomorrow 11 AM works!</div>
+            <div class="bubble bubble-in">
+              Thanks Priya! We've noted <strong>&ldquo;Tomorrow 11 AM&rdquo;</strong>. Our team will confirm your call here shortly.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>MIN MURASU · FlowReach AI</span>
+      <span>04 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: HOW IT WORKS ==================== -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="eyebrow">How It Works</span>
+      <div class="brand-chip"><span class="brand-dot"></span><span>FlowReach AI</span></div>
+    </div>
+
+    <h2>From Ad Click to Booked Revenue in 4 Automated Steps</h2>
+    <p class="subtitle">
+      Connect your existing marketing channels — FlowReach AI handles capture, qualification, follow-up, and handoff seamlessly.
+    </p>
+
+    <div class="grid-4" style="margin-top: 0.42in; flex: 1; align-items: stretch;">
+      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--brand);">
+        <div>
+          <div class="stat-num brand">01</div>
+          <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 12px;">Lead Enters</h3>
+          <p style="font-size: 12.5px; color: var(--slate-600); margin-top: 8px; line-height: 1.55;">
+            Prospects click your Meta Click-to-WhatsApp Ad, Google Ad, website widget, or in-store QR code and send a message.
+          </p>
+        </div>
+        <span class="pill pill-brand" style="align-self: flex-start; margin-top: 14px;">Instagram · Google · QR</span>
+      </div>
+
+      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--wa);">
+        <div>
+          <div class="stat-num wa">02</div>
+          <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 12px;">Auto-Qualify</h3>
+          <p style="font-size: 12.5px; color: var(--slate-600); margin-top: 8px; line-height: 1.55;">
+            FlowReach sends interactive buttons, delivers your PDF brochure/price list, and asks key qualifying questions automatically.
+          </p>
+        </div>
+        <span class="pill pill-wa" style="align-self: flex-start; margin-top: 14px;">Buttons · PDFs · Scoring</span>
+      </div>
+
+      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--accent);">
+        <div>
+          <div class="stat-num accent">03</div>
+          <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 12px;">Smart Follow-Up</h3>
+          <p style="font-size: 12.5px; color: var(--slate-600); margin-top: 8px; line-height: 1.55;">
+            Non-responders receive timed reminder nudges (and approved Meta templates after 24 hours) — recovering leads automatically.
+          </p>
+        </div>
+        <span class="pill pill-accent" style="align-self: flex-start; margin-top: 14px;">60m / 120m / 24h+</span>
+      </div>
+
+      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--navy);">
+        <div>
+          <div class="stat-num">04</div>
+          <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 12px;">Team Closes</h3>
+          <p style="font-size: 12.5px; color: var(--slate-600); margin-top: 8px; line-height: 1.55;">
+            Qualified leads &amp; booking requests appear in your Shared Inbox and Leads table with full chat history and score for fast closing.
+          </p>
+        </div>
+        <span class="pill" style="background: var(--slate-100); color: var(--navy); align-self: flex-start; margin-top: 14px;">Shared Inbox · CRM</span>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>MIN MURASU · FlowReach AI</span>
+      <span>05 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: INDUSTRY TEMPLATES ==================== -->
+  <section class="slide slide-soft">
+    <div class="slide-header">
+      <span class="eyebrow">Ready-To-Launch Templates</span>
+      <div class="brand-chip"><span class="brand-dot"></span><span>FlowReach AI</span></div>
+    </div>
+
+    <h2>Tailored Funnels Built for Every Industry</h2>
+    <p class="subtitle">
+      Start from a proven industry blueprint and customize every message, PDF, button, and follow-up rule to match your business.
+    </p>
+
+    <div class="grid-3" style="margin-top: 0.3in; flex: 1; align-content: start;">
+      <div class="card">
+        <span class="pill pill-wa">Clinics &amp; Diagnostics</span>
+        <h3 style="font-size: 15px; font-weight: 800; color: var(--navy); margin-top: 10px;">Appointment Booking Funnel</h3>
+        <p style="font-size: 12.2px; color: var(--slate-600); margin-top: 5px; line-height: 1.45;">
+          Shares treatment &amp; fee guides, captures consultation type and preferred visit slot, and alerts reception for instant confirmation.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill pill-accent">E-Commerce &amp; D2C</span>
+        <h3 style="font-size: 15px; font-weight: 800; color: var(--navy); margin-top: 10px;">COD Order Confirmation</h3>
+        <p style="font-size: 12.2px; color: var(--slate-600); margin-top: 5px; line-height: 1.45;">
+          Slashes RTO losses with one-tap COD confirmation, address correction capture, cancellation reason logging, and 60m reminders.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill pill-brand">Real Estate &amp; Builders</span>
+        <h3 style="font-size: 15px; font-weight: 800; color: var(--navy); margin-top: 10px;">Inquiry to Site Visit</h3>
+        <p style="font-size: 12.2px; color: var(--slate-600); margin-top: 5px; line-height: 1.45;">
+          Delivers project brochures &amp; floor plans, qualifies BHK/budget range, and schedules guided site visits with advisor alerts.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill pill-brand">Education &amp; Coaching</span>
+        <h3 style="font-size: 15px; font-weight: 800; color: var(--navy); margin-top: 10px;">Course to Counseling</h3>
+        <p style="font-size: 12.2px; color: var(--slate-600); margin-top: 5px; line-height: 1.45;">
+          Sends syllabus &amp; fee PDFs, identifies target course or exam, and books 10-minute counseling sessions with academic advisors.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill pill-wa">B2B &amp; SaaS</span>
+        <h3 style="font-size: 15px; font-weight: 800; color: var(--navy); margin-top: 10px;">Lead to Demo Qualification</h3>
+        <p style="font-size: 12.2px; color: var(--slate-600); margin-top: 5px; line-height: 1.45;">
+          Shares product decks, qualifies company &amp; team size, books live demo slots, and routes high-value prospects to sales reps.
+        </p>
+      </div>
+      <div class="card">
+        <span class="pill pill-accent">Local &amp; Service Businesses</span>
+        <h3 style="font-size: 15px; font-weight: 800; color: var(--navy); margin-top: 10px;">Instant Lead Reply</h3>
+        <p style="font-size: 12.2px; color: var(--slate-600); margin-top: 5px; line-height: 1.45;">
+          Our flagship starter funnel for salons, agencies, interiors, and consultants — price list delivery, call booking, and follow-up nudges.
+        </p>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>MIN MURASU · FlowReach AI</span>
+      <span>06 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: COMPLIANCE & TRUST ==================== -->
+  <section class="slide slide-dark">
+    <div class="slide-header">
+      <span class="eyebrow">Official &amp; Compliant</span>
+      <div class="brand-chip"><span class="brand-dot"></span><span>FlowReach AI</span></div>
+    </div>
+
+    <h2>Your WhatsApp Number. Your Customer Data. Zero Ban Risk.</h2>
+    <p class="subtitle">
+      Unofficial WhatsApp scraping tools risk permanent number bans. FlowReach AI runs strictly on Meta&apos;s official Cloud API with built-in compliance guardrails.
+    </p>
+
+    <div class="grid-2" style="margin-top: 0.3in; align-items: stretch;">
+      <div class="card-dark" style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="font-size: 15px; font-weight: 800; color: #86efac;">Built-In WhatsApp Policy Safeguards</div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.55;">
+          • <strong>24-Hour Window Enforced:</strong> Free-form replies only send inside Meta&apos;s 24-hour customer service window; approved utility templates take over afterward.
+        </div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.55;">
+          • <strong>Opt-Out Is Final:</strong> Customers typing <code>STOP</code> are immediately logged and suppressed until they opt back in with <code>START</code>.
+        </div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.55;">
+          • <strong>Consent Audit Trail:</strong> Every opt-in, opt-out, and message status is logged for complete regulatory accountability.
+        </div>
+      </div>
+
+      <div class="card-dark" style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="font-size: 15px; font-weight: 800; color: #7dd3fc;">Enterprise Security &amp; Reliability</div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.55;">
+          • <strong>Encrypted Credentials:</strong> Your Meta permanent access tokens are encrypted at rest with AES-256-GCM and never exposed in logs.
+        </div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.55;">
+          • <strong>Complete Client Isolation:</strong> Separate workspace, contacts, leads, PDFs, and workflows per business.
+        </div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.55;">
+          • <strong>Queue-Backed Delivery:</strong> Redis/BullMQ processing ensures zero dropped enquiries even during ad spikes, with automatic retries.
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>MIN MURASU · FlowReach AI</span>
+      <span>07 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: CLIENT WORKSPACE ==================== -->
+  <section class="slide">
+    <div class="slide-header">
+      <span class="eyebrow">Inside The Platform</span>
+      <div class="brand-chip"><span class="brand-dot"></span><span>FlowReach AI</span></div>
+    </div>
+
+    <h2>Everything Your Sales Team Needs in One Clean Workspace</h2>
+    <p class="subtitle">
+      No bloated software to learn. Your team manages live chats, qualified leads, PDFs, and workflows from a single browser tab.
+    </p>
+
+    <div class="grid-2" style="margin-top: 0.28in; align-items: stretch; gap: 0.24in;">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-size: 16px; font-weight: 900; color: var(--navy);">1. Shared Inbox &amp; Live Handover</h3>
+          <span class="pill pill-accent">Needs Reply Alerts</span>
+        </div>
+        <p style="font-size: 13px; color: var(--slate-600); margin-top: 8px; line-height: 1.5;">
+          See every WhatsApp conversation in one place. Conversations needing human help are highlighted immediately. Replying pauses automation; clicking <em>Hand back</em> resumes it.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-size: 16px; font-weight: 900; color: var(--navy);">2. Built-In Leads &amp; Scoring Table</h3>
+          <span class="pill pill-wa">Auto-Scored</span>
+        </div>
+        <p style="font-size: 13px; color: var(--slate-600); margin-top: 8px; line-height: 1.5;">
+          Track every enquiry&apos;s status (Active, Handover, Done, Opted Out), funnel step, lead score, source attribution, and captured fields like preferred call slot or budget.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-size: 16px; font-weight: 900; color: var(--navy);">3. Visual Workflow Editor</h3>
+          <span class="pill pill-brand">Versioned</span>
+        </div>
+        <p style="font-size: 13px; color: var(--slate-600); margin-top: 8px; line-height: 1.5;">
+          Switch industry templates, edit message copy, update buttons, adjust follow-up timing, and publish new versions safely — with 1-click rollback to any previous version.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-size: 16px; font-weight: 900; color: var(--navy);">4. Safe Testing Simulator &amp; Insights</h3>
+          <span class="pill" style="background: var(--slate-100); color: var(--navy);">Zero Risk Testing</span>
+        </div>
+        <p style="font-size: 13px; color: var(--slate-600); margin-top: 8px; line-height: 1.5;">
+          Test your entire customer journey in the built-in Simulator before going live, and monitor 7-day leads, response speed, and message delivery health from the dashboard.
+        </p>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>MIN MURASU · FlowReach AI</span>
+      <span>08 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: PACKAGES & PRICING ==================== -->
+  <section class="slide slide-soft">
+    <div class="slide-header">
+      <span class="eyebrow">Flexible Packages</span>
+      <div class="brand-chip"><span class="brand-dot"></span><span>FlowReach AI</span></div>
+    </div>
+
+    <h2>Choose the Plan That Matches Your Growth Stage</h2>
+    <p class="subtitle">
+      Available as self-service SaaS or fully managed by MIN MURASU — including funnel design, Meta approval, and monthly optimization.
+    </p>
+
+    <div class="grid-3" style="margin-top: 0.3in; flex: 1; align-items: stretch;">
+      <div class="card" style="display: flex; flex-direction: column;">
+        <span class="pill" style="background: var(--slate-100); color: var(--navy); align-self: flex-start;">Starter Flow</span>
+        <div style="font-size: 24px; font-weight: 900; color: var(--navy); margin-top: 12px;">Instant Lead Capture</div>
+        <p style="font-size: 12px; color: var(--slate-500); margin-top: 4px;">Ideal for local businesses &amp; clinics getting started</p>
+        <ul class="check-list" style="margin-top: 16px;">
+          <li><span class="check-icon">✓</span><span>1 Official WhatsApp number connected</span></li>
+          <li><span class="check-icon">✓</span><span>1 Customized Industry Sales Funnel</span></li>
+          <li><span class="check-icon">✓</span><span>Instant replies, buttons &amp; PDF delivery</span></li>
+          <li><span class="check-icon">✓</span><span>Shared Inbox &amp; Human Takeover</span></li>
+          <li><span class="check-icon">✓</span><span>Automated follow-up &amp; STOP compliance</span></li>
+        </ul>
+      </div>
+
+      <div class="card plan-featured" style="display: flex; flex-direction: column;">
+        <span class="plan-badge">Most Popular</span>
+        <span class="pill pill-brand" style="align-self: flex-start;">Growth Automation</span>
+        <div style="font-size: 24px; font-weight: 900; color: var(--navy); margin-top: 12px;">Multi-Funnel + AI Ready</div>
+        <p style="font-size: 12px; color: var(--slate-500); margin-top: 4px;">For active advertisers scaling leads &amp; bookings</p>
+        <ul class="check-list" style="margin-top: 16px;">
+          <li><span class="check-icon">✓</span><span>Everything in Starter Flow</span></li>
+          <li><span class="check-icon">✓</span><span>Multiple customizable workflows &amp; templates</span></li>
+          <li><span class="check-icon">✓</span><span>Lead scoring, segmentation &amp; pipeline tracking</span></li>
+          <li><span class="check-icon">✓</span><span>AI FAQ &amp; qualification assistant add-on</span></li>
+          <li><span class="check-icon">✓</span><span>Monthly MIN MURASU funnel optimization</span></li>
+        </ul>
+      </div>
+
+      <div class="card" style="display: flex; flex-direction: column;">
+        <span class="pill pill-accent" style="align-self: flex-start;">Enterprise Managed</span>
+        <div style="font-size: 24px; font-weight: 900; color: var(--navy); margin-top: 12px;">Custom Scale &amp; CRM Sync</div>
+        <p style="font-size: 12px; color: var(--slate-500); margin-top: 4px;">For multi-branch teams &amp; high-volume brands</p>
+        <ul class="check-list" style="margin-top: 16px;">
+          <li><span class="check-icon">✓</span><span>Everything in Growth Automation</span></li>
+          <li><span class="check-icon">✓</span><span>CRM &amp; Google Sheets / n8n webhook sync</span></li>
+          <li><span class="check-icon">✓</span><span>Multi-branch / multi-agent routing</span></li>
+          <li><span class="check-icon">✓</span><span>Custom Meta templates &amp; campaign management</span></li>
+          <li><span class="check-icon">✓</span><span>Dedicated MIN MURASU automation strategist</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>* Meta WhatsApp conversation fees billed transparently at actuals. Custom one-time onboarding &amp; setup included.</span>
+      <span>09 / 10</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: CTA & ONBOARDING ==================== -->
+  <section class="slide slide-dark">
+    <div class="glow-circle" style="width: 5in; height: 5in; right: -1in; bottom: -1.4in; background: radial-gradient(circle, rgba(37,211,102,0.22) 0%, rgba(37,211,102,0) 70%);"></div>
+
+    <div class="slide-header">
+      <span class="eyebrow">Go Live In 7 Days</span>
+      <div class="brand-chip"><span class="brand-dot"></span><span>MIN MURASU</span></div>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; z-index: 1;">
+      <h1 style="font-size: 40px; max-width: 9.2in;">Ready to Automate Your WhatsApp Sales Funnel?</h1>
+      <p class="subtitle" style="margin-top: 12px;">
+        Book a free 15-minute live walkthrough — we&apos;ll simulate your exact customer journey on FlowReach AI before you spend a rupee.
+      </p>
+
+      <div class="grid-4" style="margin-top: 0.38in;">
+        <div class="card-dark">
+          <div style="font-size: 11px; font-weight: 800; color: #fdba74; text-transform: uppercase;">Days 1–2</div>
+          <div style="font-size: 15px; font-weight: 800; margin-top: 6px;">Discovery &amp; Blueprint</div>
+          <div style="font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 4px;">Map your offers, FAQs, price PDFs, and lead qualification questions.</div>
+        </div>
+        <div class="card-dark">
+          <div style="font-size: 11px; font-weight: 800; color: #7dd3fc; text-transform: uppercase;">Days 3–4</div>
+          <div style="font-size: 15px; font-weight: 800; margin-top: 6px;">Meta API &amp; Templates</div>
+          <div style="font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 4px;">Connect official WhatsApp Cloud API and approve follow-up templates.</div>
+        </div>
+        <div class="card-dark">
+          <div style="font-size: 11px; font-weight: 800; color: #86efac; text-transform: uppercase;">Days 5–6</div>
+          <div style="font-size: 15px; font-weight: 800; margin-top: 6px;">Simulator QA &amp; Training</div>
+          <div style="font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 4px;">Test every button, PDF, handover, and opt-out path with your team.</div>
+        </div>
+        <div class="card-dark">
+          <div style="font-size: 11px; font-weight: 800; color: #ffffff; text-transform: uppercase;">Day 7</div>
+          <div style="font-size: 15px; font-weight: 800; margin-top: 6px;">Live Launch</div>
+          <div style="font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 4px;">Connect ads &amp; website — watch leads qualify &amp; book automatically.</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 0.42in; display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
+        <div style="background: var(--accent); color: #ffffff; padding: 14px 26px; border-radius: 12px; font-size: 15px; font-weight: 900;">
+          Book Your Free Live Demo → minmurasu.digital
+        </div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.82); line-height: 1.5;">
+          <strong>MIN MURASU Digital Marketing &amp; AI Automation</strong><br />
+          https://www.minmurasu.digital/services/ai-business-automation
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>© MIN MURASU · FlowReach AI WhatsApp Automation</span>
+      <span>10 / 10</span>
+    </div>
+  </section>
+
+</body>
+</html>

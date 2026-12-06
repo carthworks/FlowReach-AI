@@ -21,10 +21,14 @@ but nothing is sent to a real phone. A built-in **Simulator** lets you chat as a
 | Your number, your data | Per-client WhatsApp account, encrypted access token (AES-256-GCM), audit log |
 | Leads with scores | Lead list with status, step, score and captured answers |
 | Price lists, catalogues, decks | Documents library per client: upload PDFs, choose which ones the workflow sends and the button label |
-| Multi-client agency portal | Agency admin creates clients; each client is a separate tenant |
+| Visual Workflow Editor & 6 Templates | In-app step editor with immutable versioning + rollback; 6 industry packs (Clinics, E-commerce COD, Real Estate, Education, B2B/SaaS, Lead Reply) |
+| Multi-client agency portal | Agency admin onboards clients via the `+ Add Client` modal (industry template auto-match, Mock/Live WhatsApp setup, optional client owner login) + live insights dashboard |
+| Vercel Serverless Ready | Inline queue mode (`INLINE_QUEUE=true`) + `/api/cron/timers` — runs on Vercel + Neon/Supabase without Redis |
+| UX, Secret & Performance Polish | Startup `validateEnv()` guard, `React.cache` auth deduplication, `next/font` Inter, shimmer skeletons, smooth transitions, toast notifications, mobile thumb-zone bottom bar |
 
-**Not built yet** (see Roadmap): COD confirmation, cart recovery, appointment reminder
-workflows; AI assistant on the client's FAQs; CRM and Sheets sync; analytics; Embedded Signup.
+**Sales & Marketing Deck:** 10-slide client deck at [`docs/FlowReach-AI-Sales-Deck.pdf`](docs/FlowReach-AI-Sales-Deck.pdf) (editable source: [`docs/sales-deck.html`](docs/sales-deck.html)).
+
+**Not built yet** (see Roadmap): AI assistant on the client's FAQs (pgvector); CRM and Sheets sync; Embedded Signup.
 
 ## Run it on your PC
 
@@ -44,18 +48,22 @@ npm run worker                # second terminal: processes messages, sends and t
 Sign in with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`, open **Demo Business → Simulator**,
 and type `Hi`. Try the buttons, type `agent` to hand over, or `STOP` to opt out.
 
-On Windows PowerShell, use `copy .env.example .env` for the first line.
+On Windows PowerShell, use `copy .env.example .env` for the first line. After your initial `db:push` and `db:seed`, you can double-click **`app-run.bat`** to start Docker, the worker, and Next.js together.
 Generate secrets with `openssl rand -base64 32`, or any long random string.
 
 ## Tests
 
 ```bash
-npm test          # 31 unit tests: funnel engine, send rules, webhook parsing, signatures
+npm test          # 39 unit tests: funnel engine, industry templates, send guards, env safety, webhooks
 npm run smoke     # 19 end-to-end checks against a running app + worker (seeded database)
 npm run typecheck
 ```
 
 `npm run smoke` needs `WA_APP_SECRET` and `WA_VERIFY_TOKEN` set in `.env`, since it sends signed webhooks.
+
+## Deploy to Vercel (Serverless)
+
+See **[docs/vercel-deploy.md](docs/vercel-deploy.md)** and **`.env.vercel.example`**: deploy directly to Vercel + Neon/Supabase Postgres with `INLINE_QUEUE="true"` (no Redis or separate worker needed; `/api/cron/timers` handles follow-ups).
 
 ## Deploy to a server
 

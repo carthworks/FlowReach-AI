@@ -5,11 +5,10 @@ import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { memberships, tenants } from "@/db/schema";
 import { getInsights, type Insights } from "@/services/insights";
-import { createClient } from "./actions";
+import { TEMPLATE_CATALOG } from "@/engine/templates/catalog";
+import AddClientModal from "./AddClientModal";
 
 export const dynamic = "force-dynamic";
-
-const INDUSTRIES = ["E-commerce & D2C", "Clinics & Diagnostics", "Real Estate", "Education & Coaching", "Services & Local Business", "B2B & Manufacturing"];
 
 const PROBLEM_LABEL: Record<string, string> = {
   WINDOW_RESPECTED: "24-hour window closed",
@@ -77,9 +76,22 @@ export default async function Dashboard() {
         <Pipeline ins={ins} />
       </div>
 
-      <h2 className="mb-3 mt-8 text-lg font-black text-navy">Clients</h2>
+      <div className="mb-3 mt-8 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-black text-navy">Clients</h2>
+        {user.isAgencyAdmin && (
+          <AddClientModal
+            templates={TEMPLATE_CATALOG.map((t) => ({
+              key: t.key,
+              name: t.name,
+              industry: t.industry,
+              tagline: t.tagline,
+              defaultDocBtn: t.defaultConfig.docBtn ?? "Send Price List",
+            }))}
+          />
+        )}
+      </div>
       {list.length === 0 ? (
-        <div className="card text-sm text-slate-600">No clients yet. Add your first client below to get a Lead Reply workflow running in mock mode.</div>
+        <div className="card text-sm text-slate-600">No clients yet. Click <strong>+ Add Client</strong> above to onboard your first client workspace.</div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((t) => {
@@ -107,23 +119,6 @@ export default async function Dashboard() {
             );
           })}
         </div>
-      )}
-
-      {user.isAgencyAdmin && (
-        <form action={createClient} className="card mt-6 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-          <div>
-            <label className="label" htmlFor="name">New client name</label>
-            <input className="input" id="name" name="name" required minLength={2} placeholder="e.g. City Care Clinic" />
-          </div>
-          <div>
-            <label className="label" htmlFor="industry">Industry</label>
-            <select className="input" id="industry" name="industry" defaultValue="">
-              <option value="">Choose…</option>
-              {INDUSTRIES.map((i) => <option key={i}>{i}</option>)}
-            </select>
-          </div>
-          <button className="btn-accent">Add client</button>
-        </form>
       )}
     </div>
     </>

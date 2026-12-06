@@ -4,10 +4,12 @@
  * each contact's messages in order); sends and timers run in parallel.
  */
 import { Worker } from "bullmq";
+import { validateEnv } from "@/lib/env";
 import { QUEUE, redis, type InboundJob, type OutboundJob, type TimerJob } from "@/lib/queue";
 import { processInbound, processTimer } from "@/services/automation";
 import { sendQueuedMessage } from "@/services/outbound";
 
+validateEnv();
 const connection = redis();
 
 const workers = [

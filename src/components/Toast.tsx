@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { feedback } from "@/lib/vibeFeedback";
 
 export type ToastType = "success" | "error" | "info";
 
@@ -16,8 +17,15 @@ const EVENT_NAME = "flowreach:toast";
 /** Trigger a non-blocking toast from any client component. */
 export function showToast(message: string, type: ToastType = "info", duration = 3800) {
   if (typeof window === "undefined") return;
-  if (typeof navigator !== "undefined" && "vibrate" in navigator) {
-    navigator.vibrate(type === "error" ? [14, 40, 14] : 10);
+  if (type === "success") {
+    feedback.playSuccess();
+    feedback.triggerHaptic(10);
+  } else if (type === "error") {
+    feedback.playError();
+    feedback.triggerHaptic([14, 40, 14]);
+  } else {
+    feedback.playPop();
+    feedback.triggerHaptic(8);
   }
   window.dispatchEvent(
     new CustomEvent<Omit<ToastMessage, "id">>(EVENT_NAME, {
@@ -65,7 +73,7 @@ export default function ToastViewport() {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed bottom-4 right-4 z-50 flex max-w-sm flex-col gap-2"
+      className="pointer-events-none fixed bottom-20 right-4 z-50 flex max-w-sm flex-col gap-2 md:bottom-4"
     >
       {toasts.map((t) => (
         <div

@@ -6,7 +6,7 @@ const globalForDb = globalThis as unknown as { pool?: Pool };
 
 const pool =
   globalForDb.pool ??
-  new Pool({ connectionString: process.env.DATABASE_URL ?? "postgresql://flowreach:flowreach@localhost:5433/flowreach", max: 10 });
+  new Pool({ connectionString: process.env.DATABASE_URL, max: process.env.VERCEL ? 3 : 10 });
 
 if (process.env.NODE_ENV !== "production") globalForDb.pool = pool;
 
