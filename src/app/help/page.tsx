@@ -9,6 +9,7 @@ const SECTIONS = [
   { id: "workflow", label: "Lead Reply flow" },
   { id: "configure", label: "What to configure" },
   { id: "templates", label: "Workflows & templates" },
+  { id: "crm-webhooks", label: "CRM webhooks" },
   { id: "go-live", label: "Go live with Meta" },
   { id: "vercel", label: "Deploy on Vercel" },
   { id: "env", label: "Environment (.env)" },
@@ -209,10 +210,29 @@ export default async function HelpPage() {
           </div>
         </section>
 
-        {/* 5. Going Live with Meta */}
+        {/* 6. CRM & External Webhooks */}
+        <section id="crm-webhooks" className="card scroll-mt-20 space-y-4">
+          <div>
+            <h2 className="text-lg font-black text-navy">6. Connecting MIN MURASU CRM &amp; External Webhooks</h2>
+            <p className="text-sm text-slate-600">
+              Forward WhatsApp leads, scores, captured answers, and opt-outs in real time to <strong>MIN MURASU CRM</strong> (<code>minmurasu-crm.vercel.app</code>), n8n, HubSpot, or Zoho.
+            </p>
+          </div>
+          <ol className="list-decimal space-y-1.5 pl-5 text-xs text-slate-700">
+            <li>Open the client&apos;s <strong>Settings → CRM &amp; External Webhook Integration</strong> card.</li>
+            <li>Paste your receiver URL (e.g. <code>https://minmurasu-crm.vercel.app/api/integrations/flowreach/webhook</code>) and a shared <strong>Signing secret</strong> (stored encrypted with AES-256-GCM).</li>
+            <li>Choose which events to forward: <code>lead.created</code>, <code>lead.updated</code>, <code>lead.handover</code>, and <code>lead.opted_out</code>.</li>
+            <li>Click <strong>Save CRM webhook</strong>, then click <strong>Send test event</strong> to verify live HTTP delivery.</li>
+          </ol>
+          <div className="rounded-xl bg-slate-50 p-3.5 text-xs text-slate-700">
+            <strong>Security &amp; Headers:</strong> Every <code>POST</code> includes <code>X-FlowReach-Event</code>, <code>X-FlowReach-Delivery</code>, and <code>X-FlowReach-Signature: sha256=&lt;HMAC-SHA256&gt;</code>. Deliveries use a 5-second timeout so CRM latency never slows down WhatsApp replies.
+          </div>
+        </section>
+
+        {/* 7. Going Live with Meta */}
         <section id="go-live" className="card scroll-mt-20 space-y-4">
           <div>
-            <h2 className="text-lg font-black text-navy">6. Going Live with Meta WhatsApp Cloud API</h2>
+            <h2 className="text-lg font-black text-navy">7. Going Live with Meta WhatsApp Cloud API</h2>
             <p className="text-sm text-slate-600">
               Complete these steps when connecting a real business WhatsApp number:
             </p>
@@ -242,7 +262,7 @@ export default async function HelpPage() {
         {/* 6. Deploying on Vercel */}
         <section id="vercel" className="card scroll-mt-20 space-y-4">
           <div>
-            <h2 className="text-lg font-black text-navy">7. Deploying on Vercel (Serverless Mode)</h2>
+            <h2 className="text-lg font-black text-navy">8. Deploying on Vercel (Serverless Mode)</h2>
             <p className="text-sm text-slate-600">
               FlowReach AI runs natively on Vercel with a managed PostgreSQL database (Neon, Supabase, or Prisma Postgres) — no Redis server or background worker needed.
             </p>
@@ -258,7 +278,7 @@ export default async function HelpPage() {
         {/* 7. Environment Variables */}
         <section id="env" className="card scroll-mt-20 space-y-4">
           <div>
-            <h2 className="text-lg font-black text-navy">8. Environment Configuration (<code>.env</code>)</h2>
+            <h2 className="text-lg font-black text-navy">9. Environment Configuration (<code>.env</code>)</h2>
             <p className="text-sm text-slate-600">
               Server-level settings live in <code>.env</code> (copied from <code>.env.example</code>). Restart the app and worker after any edit.
             </p>
@@ -315,7 +335,7 @@ export default async function HelpPage() {
 
         {/* 7. Compliance & Troubleshooting */}
         <section id="rules" className="card scroll-mt-20 space-y-4">
-          <h2 className="text-lg font-black text-navy">9. Compliance Rules &amp; Troubleshooting</h2>
+          <h2 className="text-lg font-black text-navy">10. Compliance Rules &amp; Troubleshooting</h2>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2 text-xs text-slate-700">
               <h3 className="text-sm font-bold text-navy">Built-in WhatsApp Guardrails</h3>

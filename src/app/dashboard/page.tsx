@@ -44,10 +44,11 @@ export default async function Dashboard() {
       ? undefined
       : inArray(tenants.id, db.select({ id: memberships.tenantId }).from(memberships).where(eq(memberships.userId, user.id))),
     orderBy: (t, { desc }) => desc(t.createdAt),
-    with: { waAccount: true },
+    with: { waAccount: true, crmWebhook: true },
   });
   const ins = await getInsights(list.map((t) => t.id));
   const liveCount = list.filter((t) => t.waAccount?.mode === "live").length;
+  const crmCount = list.filter((t) => t.crmWebhook?.enabled).length;
 
   return (
     <>
@@ -58,7 +59,7 @@ export default async function Dashboard() {
         <div>
           <h1 className="text-2xl font-black text-navy">{greeting()}, {user.name.split(" ")[0]}</h1>
           <p className="text-sm text-slate-500">
-            {list.length} client{list.length === 1 ? "" : "s"} · {liveCount} live · figures for the last 7 days unless noted
+            {list.length} client{list.length === 1 ? "" : "s"} · {liveCount} live · {crmCount} CRM synced · figures for the last 7 days unless noted
           </p>
         </div>
         <WorkerBadge worker={ins.worker} />
@@ -103,9 +104,16 @@ export default async function Dashboard() {
                     <p className="truncate font-bold text-navy">{t.name}</p>
                     <p className="truncate text-xs text-slate-500">{t.industry ?? "No industry set"}</p>
                   </div>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${t.waAccount?.mode === "live" ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-800"}`}>
-                    {t.waAccount?.mode === "live" ? "Live" : "Mock"}
-                  </span>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {t.crmWebhook?.enabled && (
+                      <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-bold text-sky-800" title={`CRM webhook: ${t.crmWebhook.url}`}>
+                        CRM
+                      </span>
+                    )}
+                    <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${t.waAccount?.mode === "live" ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-800"}`}>
+                      {t.waAccount?.mode === "live" ? "Live" : "Mock"}
+                    </span>
+                  </div>
                 </div>
                 <div className="mt-4 grid grid-cols-3 gap-2 text-center">
                   <Mini label="Leads 7d" value={s?.leads7 ?? 0} />

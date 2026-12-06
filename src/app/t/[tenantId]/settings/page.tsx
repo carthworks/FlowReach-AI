@@ -2,8 +2,10 @@ import { headers } from "next/headers";
 import { desc, eq } from "drizzle-orm";
 import { requireTenant } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { documents as documentsTable, funnels as funnelsTable, funnelVersions } from "@/db/schema";
+import { crmWebhooks, documents as documentsTable, funnels as funnelsTable, funnelVersions } from "@/db/schema";
 import { CATEGORY_LABEL, CATEGORY_ORDER, MAX_DOCS_PER_REPLY, publicUrl } from "@/services/documents";
+import { CRM_EVENTS } from "@/services/crm-webhook";
+import CrmWebhookForm from "./CrmWebhookForm";
 import DeleteDocButton from "./DeleteDocButton";
 import UploadForm from "./UploadForm";
 import { deleteDocument, saveFunnelConfig, saveWhatsApp, uploadDocument } from "./actions";
@@ -30,6 +32,7 @@ export default async function Settings({ params }: { params: Promise<{ tenantId:
   const docs = (await db.query.documents.findMany({ where: eq(documentsTable.tenantId, tenantId) })).sort(
     (a, b) => CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category) || a.title.localeCompare(b.title),
   );
+  const crm = await db.query.crmWebhooks.findFirst({ where: eq(crmWebhooks.tenantId, tenantId) });
   const inUse = new Set(funnels.flatMap((f) => (f.config.documentIds ?? "").split(",").filter(Boolean)));
   const wa = tenant.waAccount;
   const h = await headers();
@@ -186,6 +189,24 @@ export default async function Settings({ params }: { params: Promise<{ tenantId:
           <button className="btn-primary">Save connection</button>
         </form>
       </div>
+
+      <CrmWebhookForm
+        tenantId={tenantId}
+        events={CRM_EVENTS}
+        initial={
+          crm
+            ? {
+                url: crm.url,
+                hasSecret: Boolean(crm.secretEnc),
+                enabled: crm.enabled,
+                events: crm.events,
+                lastStatus: crm.lastStatus,
+                lastError: crm.lastError,
+                lastSentAt: crm.lastSentAt ? crm.lastSentAt.toISOString() : null,
+              }
+            : null
+        }
+      />
     </div>
   );
 }

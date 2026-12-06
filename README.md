@@ -22,13 +22,14 @@ but nothing is sent to a real phone. A built-in **Simulator** lets you chat as a
 | Leads with scores | Lead list with status, step, score and captured answers |
 | Price lists, catalogues, decks | Documents library per client: upload PDFs, choose which ones the workflow sends and the button label |
 | Visual Workflow Editor & 6 Templates | In-app step editor with immutable versioning + rollback; 6 industry packs (Clinics, E-commerce COD, Real Estate, Education, B2B/SaaS, Lead Reply) |
+| Per-Client CRM Outbound Webhooks | Signed HMAC-SHA256 webhooks (`lead.created`, `lead.updated`, `lead.handover`, `lead.opted_out`) for `minmurasu-crm.vercel.app`, n8n, HubSpot, or Zoho + 1-click **Send test event** in Settings |
 | Multi-client agency portal | Agency admin onboards clients via the `+ Add Client` modal (industry template auto-match, Mock/Live WhatsApp setup, optional client owner login) + live insights dashboard |
 | Vercel Serverless Ready | Inline queue mode (`INLINE_QUEUE=true`) + `/api/cron/timers` — runs on Vercel + Neon/Supabase without Redis |
 | UX, Secret & Performance Polish | Startup `validateEnv()` guard, `React.cache` auth deduplication, `next/font` Inter, shimmer skeletons, smooth transitions, toast notifications, mobile thumb-zone bottom bar |
 
 **Sales & Marketing Deck:** 10-slide client deck at [`docs/FlowReach-AI-Sales-Deck.pdf`](docs/FlowReach-AI-Sales-Deck.pdf) (editable source: [`docs/sales-deck.html`](docs/sales-deck.html)).
 
-**Not built yet** (see Roadmap): AI assistant on the client's FAQs (pgvector); CRM and Sheets sync; Embedded Signup.
+**Not built yet** (see Roadmap): AI assistant on the client's FAQs (pgvector); two-way CRM-triggered WhatsApp templates; Embedded Signup.
 
 ## Run it on your PC
 
@@ -54,7 +55,7 @@ Generate secrets with `openssl rand -base64 32`, or any long random string.
 ## Tests
 
 ```bash
-npm test          # 39 unit tests: funnel engine, industry templates, send guards, env safety, webhooks
+npm test          # 42 unit tests: funnel engine, templates, CRM webhooks, send guards, env safety, webhooks
 npm run smoke     # 19 end-to-end checks against a running app + worker (seeded database)
 npm run typecheck
 ```

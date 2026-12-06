@@ -5,7 +5,7 @@ import LoginForm from "./LoginForm";
 const HIGHLIGHTS = [
   { title: "Visual Workflow Editor & 6 Industry Packs", desc: "Clinics, E-commerce COD, Real Estate, Education, B2B/SaaS & Lead Reply with immutable versioning." },
   { title: "Instant Replies & PDF Delivery", desc: "Interactive WhatsApp buttons, brochure/price-list PDFs, and timed follow-up nudges." },
-  { title: "Shared Inbox & Human Takeover", desc: "Jump into any chat with one click and hand back to automation anytime." },
+  { title: "Shared Inbox & Real-Time CRM Sync", desc: "Jump into any chat with one click and stream scored leads to MIN MURASU CRM or n8n via signed webhooks." },
   { title: "Official Meta Cloud API Compliant", desc: "24-hour window enforcement, STOP opt-out finality, and AES-256-GCM encrypted tokens." },
 ];
 

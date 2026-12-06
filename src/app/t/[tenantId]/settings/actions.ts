@@ -5,9 +5,10 @@ import { revalidatePath } from "next/cache";
 import { requireTenant } from "@/lib/auth";
 import { encryptSecret } from "@/lib/crypto";
 import { db } from "@/lib/db";
-import { auditLogs, documents, funnels, waAccounts, type Document } from "@/db/schema";
+import { auditLogs, crmWebhooks, documents, funnels, waAccounts, type Document } from "@/db/schema";
 import { MAX_DOCS_PER_REPLY, createDocument, removeDocument } from "@/services/documents";
 import { ensureLatestTemplate } from "@/services/funnels";
+import { CRM_EVENTS, sendTestCrmWebhook } from "@/services/crm-webhook";
 
 const CATEGORIES: Document["category"][] = ["price_list", "product_catalogue", "marketing_deck", "brochure", "other"];
 
@@ -116,4 +117,81 @@ export async function saveWhatsApp(tenantId: string, form: FormData) {
     detail: { mode, phoneNumberId: data.phoneNumberId, tokenChanged: Boolean(token) },
   });
   revalidatePath(`/t/${tenantId}`, "layout");
+}
+
+export interface CrmActionState {
+  ok: boolean;
+  message: string | null;
+  error: string | null;
+}
+
+const VALID_CRM_EVENTS = new Set<string>(CRM_EVENTS.map((e) => e.id));
+
+export async function saveCrmWebhook(
+  tenantId: string,
+  _prev: CrmActionState,
+  form: FormData,
+): Promise<CrmActionState> {
+  try {
+    const { user } = await requireOwner(tenantId);
+    const url = String(form.get("url") ?? "").trim();
+    const secret = String(form.get("secret") ?? "").trim();
+    const enabled = form.get("enabled") === "on";
+    const events = form
+      .getAll("events")
+      .map(String)
+      .filter((e) => VALID_CRM_EVENTS.has(e));
+
+    if (!url) {
+      await db.delete(crmWebhooks).where(eq(crmWebhooks.tenantId, tenantId));
+      await db.insert(auditLogs).values({ tenantId, actorId: user.id, action: "crm.webhook.remove" });
+      revalidatePath(`/t/${tenantId}/settings`);
+      return { ok: true, message: "CRM webhook disconnected.", error: null };
+    }
+    if (!/^https:\/\//.test(url)) {
+      return { ok: false, message: null, error: "CRM Webhook URL must start with https://" };
+    }
+    if (events.length === 0) {
+      return { ok: false, message: null, error: "Select at least one event to forward." };
+    }
+
+    const data = {
+      url,
+      enabled,
+      events,
+      ...(secret ? { secretEnc: encryptSecret(secret) } : {}),
+    };
+    await db
+      .insert(crmWebhooks)
+      .values({ tenantId, ...data })
+      .onConflictDoUpdate({ target: crmWebhooks.tenantId, set: data });
+
+    await db.insert(auditLogs).values({
+      tenantId,
+      actorId: user.id,
+      action: "crm.webhook.save",
+      detail: { url, enabled, events, secretChanged: Boolean(secret) },
+    });
+    revalidatePath(`/t/${tenantId}/settings`);
+    return { ok: true, message: "CRM webhook saved.", error: null };
+  } catch (e) {
+    return { ok: false, message: null, error: e instanceof Error ? e.message : "Could not save CRM webhook." };
+  }
+}
+
+export async function testCrmWebhookAction(
+  tenantId: string,
+  _prev: CrmActionState,
+): Promise<CrmActionState> {
+  try {
+    await requireOwner(tenantId);
+    const res = await sendTestCrmWebhook(tenantId);
+    revalidatePath(`/t/${tenantId}/settings`);
+    if (res.ok) {
+      return { ok: true, message: `Test event delivered (HTTP ${res.status}).`, error: null };
+    }
+    return { ok: false, message: null, error: res.error ?? "Delivery failed." };
+  } catch (e) {
+    return { ok: false, message: null, error: e instanceof Error ? e.message : "Test failed." };
+  }
 }

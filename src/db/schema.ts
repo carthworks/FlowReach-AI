@@ -233,6 +233,20 @@ export const documents = pgTable(
   (t) => [index("documents_tenant").on(t.tenantId)],
 );
 
+export const crmWebhooks = pgTable("crm_webhooks", {
+  id: id(),
+  tenantId: tenantRef().unique(),
+  url: text("url").notNull(),
+  secretEnc: text("secret_enc"),
+  enabled: boolean("enabled").notNull().default(true),
+  events: jsonb("events").$type<string[]>().notNull().default(["lead.created", "lead.updated", "lead.handover", "lead.opted_out"]),
+  lastStatus: integer("last_status"),
+  lastError: text("last_error"),
+  lastSentAt: timestamp("last_sent_at", { withTimezone: true }),
+  createdAt: createdAt(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()),
+});
+
 export const auditLogs = pgTable("audit_logs", {
   id: id(),
   tenantId: text("tenant_id"),
@@ -246,6 +260,7 @@ export const auditLogs = pgTable("audit_logs", {
 // Relations power db.query.*.findMany({ with: … }).
 export const tenantsRelations = relations(tenants, ({ one, many }) => ({
   waAccount: one(waAccounts, { fields: [tenants.id], references: [waAccounts.tenantId] }),
+  crmWebhook: one(crmWebhooks, { fields: [tenants.id], references: [crmWebhooks.tenantId] }),
   memberships: many(memberships),
   contacts: many(contacts),
   funnels: many(funnels),
@@ -297,6 +312,10 @@ export type Message = typeof messages.$inferSelect;
 export type Conversation = typeof conversations.$inferSelect;
 export type WaAccount = typeof waAccounts.$inferSelect;
 export type Document = typeof documents.$inferSelect;
+export type CrmWebhook = typeof crmWebhooks.$inferSelect;
 export const documentsRelations = relations(documents, ({ one }) => ({
   tenant: one(tenants, { fields: [documents.tenantId], references: [tenants.id] }),
+}));
+export const crmWebhooksRelations = relations(crmWebhooks, ({ one }) => ({
+  tenant: one(tenants, { fields: [crmWebhooks.tenantId], references: [tenants.id] }),
 }));

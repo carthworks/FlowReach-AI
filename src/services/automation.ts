@@ -15,6 +15,7 @@ import {
 import { QUEUE, queue, timerJobId, type InboundJob, type OutboundJob, type TimerJob } from "@/lib/queue";
 import { env } from "@/lib/env";
 import { sendQueuedMessage } from "./outbound";
+import { dispatchCrmEvent } from "./crm-webhook";
 import { detectConsentKeyword, isWindowOpen } from "@/engine/guards";
 import { initialState, runFunnel } from "@/engine/interpreter";
 import type { EngineAction, EngineEvent, FunnelDefinition, LeadState } from "@/engine/types";
@@ -107,6 +108,11 @@ export async function processInbound({ phoneNumberId, message }: InboundJob): Pr
       await cancelTimers(lead);
       await db.update(leads).set({ status: "opted_out", awaiting: false }).where(eq(leads.id, lead.id));
       await logEvent(lead, "opted_out", {}, "contact");
+      await dispatchCrmEvent(tenantId, "lead.opted_out", {
+        contact: current,
+        lead: { ...lead, status: "opted_out" },
+        conversationId: conversation.id,
+      });
     }
     await enqueueOut(
       tenantId,
@@ -156,6 +162,11 @@ export async function processInbound({ phoneNumberId, message }: InboundJob): Pr
     })
     .returning();
   await logEvent(lead, "lead_created", { funnel: def.key, version: version.version }, "system");
+  await dispatchCrmEvent(tenantId, "lead.created", {
+    contact: current,
+    lead,
+    conversationId: conversation.id,
+  });
   await advance(lead, def, asConfig(funnel.config), current, { type: "start" });
 }
 
@@ -194,6 +205,17 @@ async function advance(lead: Lead, def: FunnelDefinition, config: Record<string,
     .where(eq(leads.id, lead.id))
     .returning();
   await executeActions(saved, def, contact, result.actions);
+  if (
+    event.type === "inbound" &&
+    (saved.stepId !== lead.stepId || saved.score !== lead.score || saved.status !== lead.status)
+  ) {
+    const conv = await db.query.conversations.findFirst({ where: eq(conversations.contactId, contact.id) });
+    await dispatchCrmEvent(saved.tenantId, "lead.updated", {
+      contact,
+      lead: saved,
+      conversationId: conv?.id ?? null,
+    });
+  }
 }
 
 async function executeActions(lead: Lead, def: FunnelDefinition, contact: Contact, actions: EngineAction[]) {
@@ -245,6 +267,11 @@ async function executeActions(lead: Lead, def: FunnelDefinition, contact: Contac
       case "notify_team":
         await logEvent(lead, "team_notified", { reason: a.reason }, "system");
         await db.insert(auditLogs).values({ tenantId: lead.tenantId, action: "lead.notify_team", target: lead.id, detail: { reason: a.reason } });
+        await dispatchCrmEvent(lead.tenantId, "lead.handover", {
+          contact,
+          lead,
+          conversationId: conversation.id,
+        });
         break;
       case "log":
         await logEvent(lead, a.event, a.detail ?? {}, "system");
