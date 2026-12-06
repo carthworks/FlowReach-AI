@@ -17,6 +17,8 @@ dump.rdb
 
 # Testing & Coverage
 /coverage
+dumps/
+
 
 # Next.js Build Outputs
 /.next/

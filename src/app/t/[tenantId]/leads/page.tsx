@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EmptyState from "@/components/EmptyState";
 import { requireTenant } from "@/lib/auth";
 import { count, desc, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
@@ -51,7 +52,17 @@ export default async function Leads({ params }: { params: Promise<{ tenantId: st
           </thead>
           <tbody>
             {leads.length === 0 && (
-              <tr><td colSpan={7} className="px-4 py-6 text-center text-slate-500">No leads yet.</td></tr>
+              <tr>
+                <td colSpan={7} className="px-4 py-4">
+                  <EmptyState
+                    icon="🎯"
+                    title="No leads captured yet"
+                    description="Start a test conversation in the Simulator to watch FlowReach qualify, score, and record your first lead."
+                    actionLabel="Try the Simulator"
+                    actionHref={`/t/${tenantId}/simulator`}
+                  />
+                </td>
+              </tr>
             )}
             {leads.map((l) => (
               <tr key={l.id} className="border-b border-slate-100 last:border-0">

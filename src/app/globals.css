@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --color-navy: #0d2040;
   --color-brand: #0082ca;
   --color-accent: #f58220;
@@ -10,28 +11,121 @@
   --color-bubble-out: #dcf8c6;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   @apply bg-slate-50 text-slate-800 antialiased;
 }
 
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes section-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-smooth {
+  animation: page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-smooth main > section,
+.page-smooth main > div > section,
+.page-smooth .section-smooth {
+  animation: section-enter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-smooth main > section:nth-child(2),
+.page-smooth main > div > section:nth-child(2) {
+  animation-delay: 45ms;
+}
+.page-smooth main > section:nth-child(3),
+.page-smooth main > div > section:nth-child(3) {
+  animation-delay: 90ms;
+}
+.page-smooth main > section:nth-child(4),
+.page-smooth main > div > section:nth-child(4) {
+  animation-delay: 135ms;
+}
+.page-smooth main > section:nth-child(n + 5),
+.page-smooth main > div > section:nth-child(n + 5) {
+  animation-delay: 170ms;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.animate-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-smooth,
+  .page-smooth main > section,
+  .page-smooth main > div > section,
+  .page-smooth .section-smooth,
+  .animate-shimmer::after {
+    animation: none !important;
+  }
+}
+
 @utility btn {
-  @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
 }
 @utility btn-primary {
-  @apply btn bg-navy text-white hover:bg-brand;
+  @apply btn bg-navy text-white shadow-xs hover:-translate-y-0.5 hover:bg-brand hover:shadow-md hover:shadow-brand/20;
 }
 @utility btn-accent {
-  @apply btn bg-accent text-white hover:brightness-95;
+  @apply btn bg-accent text-white shadow-xs hover:-translate-y-0.5 hover:brightness-95 hover:shadow-md hover:shadow-accent/25;
 }
 @utility btn-ghost {
-  @apply btn border border-slate-300 bg-white text-navy hover:bg-slate-100;
+  @apply btn border border-slate-300 bg-white text-navy hover:border-slate-400 hover:bg-slate-50;
 }
 @utility input {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20;
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition-shadow duration-150 focus:border-brand focus:ring-2 focus:ring-brand/20;
 }
 @utility label {
   @apply mb-1 block text-xs font-semibold text-slate-600;
 }
 @utility card {
-  @apply rounded-2xl border border-slate-200 bg-white p-5;
+  @apply rounded-2xl border border-slate-200 bg-white p-5 transition-all duration-200;
+}
+@utility card-interactive {
+  @apply card hover:-translate-y-0.5 hover:border-brand/60 hover:shadow-md hover:shadow-navy/5;
 }

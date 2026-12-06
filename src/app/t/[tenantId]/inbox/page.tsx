@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AutoRefresh from "@/components/AutoRefresh";
 import ChatThread from "@/components/ChatThread";
+import EmptyState from "@/components/EmptyState";
 import { requireTenant } from "@/lib/auth";
 import { and, asc, desc, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
@@ -94,7 +95,15 @@ export default async function Inbox({
           </form>
         </section>
       ) : (
-        <section className="card text-sm text-slate-500">Select a conversation.</section>
+        <section className="card">
+          <EmptyState
+            icon="💬"
+            title="No conversation selected"
+            description="Send a test message in the Simulator or wait for an incoming WhatsApp enquiry to see live threads here."
+            actionLabel="Open Simulator"
+            actionHref={`/t/${tenantId}/simulator`}
+          />
+        </section>
       )}
     </div>
   );

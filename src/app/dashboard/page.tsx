@@ -85,7 +85,7 @@ export default async function Dashboard() {
           {list.map((t) => {
             const s = ins.perTenant.get(t.id);
             return (
-              <Link key={t.id} href={`/t/${t.id}/inbox`} className="card block transition hover:border-brand hover:shadow-sm">
+              <Link key={t.id} href={`/t/${t.id}/inbox`} className="card-interactive block">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-bold text-navy">{t.name}</p>
